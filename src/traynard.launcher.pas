@@ -180,9 +180,8 @@ type
 
   { TProcessExitDispatcher }
 
-  // Routes wait-callback exit events to the Launcher singleton. Deliberately
-  // outlives it: Application may dispatch a queued event during Forms
-  // finalization, after this unit's finalization has freed the Launcher.
+  // Routes wait-callback exit events to the Launcher singleton.
+  // Freed in TLauncher.Destroy after draining the Application async queue.
   TProcessExitDispatcher = class
     procedure ProcessExitEvent(Data: PtrInt);
   end;
@@ -371,6 +370,12 @@ begin
   FreeAndNil(FEntryMap);
   FreeAndNil(FHotkeyMap);
   FreeAndNil(FProcesses);
+
+  // UnregisterWaitEx (blocking) in FProcesses.Destroy ensures no more
+  // WaitProcess callbacks can fire. Remove any async calls still queued
+  // in Application before freeing the dispatcher they target.
+  Application.RemoveAsyncCalls(ExitDispatcher);
+  FreeAndNil(ExitDispatcher);
 
   inherited Destroy;
 end;
@@ -668,7 +673,8 @@ end;
 
 class procedure TLauncher.WaitProcess(Param: PVOID; Fired: ByteBool); stdcall;
 begin
-  Application.QueueAsyncCall(@ExitDispatcher.ProcessExitEvent, PtrInt(Param));
+  if Assigned(Launcher) then
+    Application.QueueAsyncCall(@ExitDispatcher.ProcessExitEvent, PtrInt(Param));
 end;
 
 { TProcessExitDispatcher }
@@ -789,9 +795,6 @@ Launcher := TLauncher.Create;
 finalization
 
 FreeAndNil(Launcher);
-// ExitDispatcher is deliberately never freed: a queued exit event can still be
-// dispatched by Application during Forms finalization, which runs after this
-// unit's finalization, and the dispatcher must still be alive to absorb it.
 
 end.
 

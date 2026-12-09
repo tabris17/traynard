@@ -495,6 +495,7 @@ begin
     esNew:
     begin
       RuleIndex := Rules.AddRule(Rule);
+      ListBoxRules.Items.Add(Rule.Name);
       EditState := esOpen;
     end;
     esOpen:

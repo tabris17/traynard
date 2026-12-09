@@ -72,6 +72,7 @@ type
     TProcess = record
       Name: string;
       PID: DWORD;
+      InternalId: DWORD;
       CreationTime: TFileTime;
       Application: string;
       Arguments: string;
@@ -97,8 +98,10 @@ type
       destructor Destroy; override;
       function GetEnumerator: TProcessEnumerator;
       function Find(const PID: DWORD; out Process: TProcess): boolean;
+      function FindByInternalId(const InternalId: DWORD; out PID: DWORD): boolean;
       property ProcessCount: integer read GetProcessCount;
       procedure Add(const PID: DWORD; constref Process: TProcess);
+      procedure AddOrReplace(const PID: DWORD; constref Process: TProcess);
       procedure Remove(const PID: DWORD);
     end;
 
@@ -107,6 +110,7 @@ type
     Exception = class(SysUtils.Exception);
   private
     FCurrentPID: DWORD;
+    FNextInternalId: DWORD;
     FEntryList: TEntryList;
     FEntryMap: TEntryMap;
     FHotkeyMap: THotkeyMap;
@@ -311,16 +315,17 @@ end;
 
 procedure TLauncher.ProcessExitEvent(Data: PtrInt);
 var
+  InternalId: DWORD;
+  PID: DWORD;
   Process: TProcess;
 begin
-  if FProcesses.Find(DWORD(Data), Process) then
+  InternalId := DWORD(Data);
+  if FProcesses.FindByInternalId(InternalId, PID) and FProcesses.Find(PID, Process) then
   begin
-    FProcesses.Remove(DWORD(Data));
+    FProcesses.Remove(PID);
     Process.Release;
-  end
-  else
-    FProcesses.Remove(DWORD(Data));
-  FProcesses.FPONotifyObservers(Self, ooDeleteItem, Pointer(Data));
+  end;
+  FProcesses.FPONotifyObservers(Self, ooDeleteItem, Pointer(PtrUInt(PID)));
 end;
 
 procedure TLauncher.AutoLaunch;
@@ -348,6 +353,7 @@ begin
   FHotkeyMap := THotkeyMap.Create([doOwnsValues]);
   FProcesses := TProcessCollection.Create;
   FCurrentPID := DWORD(System.GetProcessID);
+  FNextInternalId := 0;
 end;
 
 destructor TLauncher.Destroy;
@@ -508,11 +514,13 @@ begin
   CloseHandle(ProcessInfo.hThread);
 
   Process.ProcessHandle := ProcessInfo.hProcess;
+  Inc(FNextInternalId);
+  Process.InternalId := FNextInternalId;
 
   if not RegisterWaitForSingleObject(WaitHandle,
                                      ProcessInfo.hProcess,
                                      @WaitProcess,
-                                     PVOID(PtrUInt(ProcessInfo.dwProcessId)),
+                                     PVOID(PtrUInt(Process.InternalId)),
                                      INFINITE,
                                      WT_EXECUTEONLYONCE) then
   begin
@@ -535,12 +543,7 @@ begin
   Process.Arguments := Entry.Arguments;
   Process.PID := ProcessInfo.dwProcessId;
   Process.CreationTime := CreationTime;
-  try
-    FProcesses.Add(Process.PID, Process);
-  except
-    Process.Release;
-    raise;
-  end;
+  FProcesses.AddOrReplace(Process.PID, Process);
   FProcesses.FPONotifyObservers(Self, ooAddItem, Pointer(PtrUInt(Process.PID)));
 end;
 
@@ -561,6 +564,7 @@ procedure TLauncher.Load;
 var
   ConfigEntries, ConfigEntry: TTOMLValue;
   Entry: TEntry;
+  i: SizeInt;
 begin
   if Assigned(FConfig) then
     raise Exception.Create('Duplicate launcher entries loading');
@@ -571,18 +575,28 @@ begin
     if ConfigEntries is TTOMLArray then
     begin
       FConfigEntries := ConfigEntries as TTOMLArray;
-      for ConfigEntry in FConfigEntries.Items do
+      i := 0;
+      while i < FConfigEntries.Count do
       begin
+        ConfigEntry := FConfigEntries.Items[i];
         Entry := Default(TEntry);
         try
           Entry.Load(ConfigEntry as TTOMLTable);
         except
+          FConfigEntries.Items.Remove(ConfigEntry);
+          ConfigEntry.Free;
           Continue;
         end;
         if FEntryMap.TryAdd(Entry.Name, Entry) then
         begin
           FEntryList.Add(Entry.Name);
           EntryAdded(Entry);
+          Inc(i);
+        end
+        else
+        begin
+          FConfigEntries.Items.Remove(ConfigEntry);
+          ConfigEntry.Free;
         end;
       end;
     end
@@ -717,9 +731,9 @@ begin
   for Process in FProcesses.Values do
     Process.Release(True);
 
-  FreeAndNil(FProcesses);
-
   inherited Destroy;
+
+  FreeAndNil(FProcesses);
 end;
 
 function TLauncher.TProcessCollection.GetEnumerator: TProcessEnumerator;
@@ -732,8 +746,33 @@ begin
   Result := FProcesses.TryGetValue(PID, Process);
 end;
 
+function TLauncher.TProcessCollection.FindByInternalId(const InternalId: DWORD; out PID: DWORD): boolean;
+var
+  Process: TProcess;
+begin
+  for Process in FProcesses.Values do
+    if Process.InternalId = InternalId then
+    begin
+      PID := Process.PID;
+      Exit(True);
+    end;
+  Result := False;
+end;
+
 procedure TLauncher.TProcessCollection.Add(const PID: DWORD; constref Process: TProcess);
 begin
+  FProcesses.Add(PID, Process);
+end;
+
+procedure TLauncher.TProcessCollection.AddOrReplace(const PID: DWORD; constref Process: TProcess);
+var
+  OldProcess: TProcess;
+begin
+  if FProcesses.TryGetValue(PID, OldProcess) then
+  begin
+    FProcesses.Remove(PID);
+    OldProcess.Release;
+  end;
   FProcesses.Add(PID, Process);
 end;
 

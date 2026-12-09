@@ -304,7 +304,7 @@ function TFormMain.Navigate(PageIndex: TPageIndex): TPage;
 begin
   if FCurrentPageIndex <> piNone then
   begin
-    if FHistory.Contains(FCurrentPageIndex) then FHistory.Remove(FCurrentPageIndex);
+    FHistory.Remove(FCurrentPageIndex);
     FHistory.Add(FCurrentPageIndex);
   end;
   CurrentPageIndex := PageIndex;

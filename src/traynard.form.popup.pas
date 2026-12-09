@@ -48,6 +48,7 @@ implementation
 
 procedure TFormPopup.TimerCloseTimer(Sender: TObject);
 begin
+  TimerFadeIn.Enabled := False;
   TimerFadeOut.Enabled := True;
 end;
 

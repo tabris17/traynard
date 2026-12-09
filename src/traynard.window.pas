@@ -299,7 +299,11 @@ begin
   begin
     SetLength(PathStr, MAX_LONG_PATH);
     Process := OpenProcess(PROCESS_QUERY_INFORMATION or PROCESS_VM_READ, False, PID);
-    if Process = 0 then Exit('');
+    if Process = 0 then
+    begin
+      FAppPath.HasValue := True;
+      Exit('');
+    end;
     try
       SetLength(PathStr, GetModuleFileNameExW(Process, 0, PWideChar(PathStr), MAX_LONG_PATH));
     finally

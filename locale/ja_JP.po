@@ -814,6 +814,10 @@ msgctxt "tpagetray.listview.columns[5].caption"
 msgid "Application"
 msgstr "アプリケーション"
 
+#: traynard.strings.error_already_minimized
+msgid "Window is already minimized in the tray"
+msgstr "このウィンドウは既にトレイに最小化されています"
+
 #: traynard.strings.error_close_window
 msgid "Failed to close the window"
 msgstr "ウィンドウを閉じられません"

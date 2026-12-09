@@ -78,22 +78,22 @@ msgstr "熱鍵設定"
 #: tformhotkey.checkboxalt.caption
 msgctxt "tformhotkey.checkboxalt.caption"
 msgid "Alt"
-msgstr ""
+msgstr "Alt"
 
 #: tformhotkey.checkboxctrl.caption
 msgctxt "tformhotkey.checkboxctrl.caption"
 msgid "Ctrl"
-msgstr ""
+msgstr "Ctrl"
 
 #: tformhotkey.checkboxshift.caption
 msgctxt "tformhotkey.checkboxshift.caption"
 msgid "Shift"
-msgstr ""
+msgstr "Shift"
 
 #: tformhotkey.checkboxwin.caption
 msgctxt "tformhotkey.checkboxwin.caption"
 msgid "Win"
-msgstr ""
+msgstr "Win"
 
 #: tformhotkey.comboboxkey.text
 msgid "None"
@@ -484,7 +484,7 @@ msgstr "授權證"
 
 #: tpageoptions.actionconfigdir.caption
 msgid "..."
-msgstr ""
+msgstr "..."
 
 #: tpageoptions.actionconfigdir.hint
 msgid "Open Config Directory"
@@ -808,6 +808,10 @@ msgstr "程序ID"
 msgctxt "tpagetray.listview.columns[5].caption"
 msgid "Application"
 msgstr "應用程式"
+
+#: traynard.strings.error_already_minimized
+msgid "Window is already minimized in the tray"
+msgstr "視窗已最小化到系統匣"
 
 #: traynard.strings.error_close_window
 msgid "Failed to close the window"

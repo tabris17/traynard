@@ -78,22 +78,22 @@ msgstr "热键设置"
 #: tformhotkey.checkboxalt.caption
 msgctxt "tformhotkey.checkboxalt.caption"
 msgid "Alt"
-msgstr ""
+msgstr "Alt"
 
 #: tformhotkey.checkboxctrl.caption
 msgctxt "tformhotkey.checkboxctrl.caption"
 msgid "Ctrl"
-msgstr ""
+msgstr "Ctrl"
 
 #: tformhotkey.checkboxshift.caption
 msgctxt "tformhotkey.checkboxshift.caption"
 msgid "Shift"
-msgstr ""
+msgstr "Shift"
 
 #: tformhotkey.checkboxwin.caption
 msgctxt "tformhotkey.checkboxwin.caption"
 msgid "Win"
-msgstr ""
+msgstr "Win"
 
 #: tformhotkey.comboboxkey.text
 msgid "None"
@@ -484,7 +484,7 @@ msgstr "许可证"
 
 #: tpageoptions.actionconfigdir.caption
 msgid "..."
-msgstr ""
+msgstr "..."
 
 #: tpageoptions.actionconfigdir.hint
 msgid "Open Config Directory"
@@ -808,6 +808,10 @@ msgstr "进程ID"
 msgctxt "tpagetray.listview.columns[5].caption"
 msgid "Application"
 msgstr "应用程序"
+
+#: traynard.strings.error_already_minimized
+msgid "Window is already minimized in the tray"
+msgstr "窗口已最小化到托盘"
 
 #: traynard.strings.error_close_window
 msgid "Failed to close the window"
@@ -1203,11 +1207,3 @@ msgstr "窗口标题改变"
 #: traynard.strings.text_yes
 msgid "Yes"
 msgstr "是"
-
-#~ msgctxt "tpagerules.labelminimizeto.caption"
-#~ msgid "Minimize to: "
-#~ msgstr "最小化到:"
-
-#~ msgctxt "tpagelauncherentries.actionlauncher.caption"
-#~ msgid "Launcher"
-#~ msgstr "启动器"

@@ -34,6 +34,7 @@
       <MajorVersionNr Value="1"/>
       <MinorVersionNr Value="4"/>
       <RevisionNr Value="1"/>
+      <BuildNr Value="1"/>
       <StringTable FileDescription="Minimize any window to system tray"/>
     </VersionInfo>
     <BuildModes>
@@ -387,23 +388,4 @@
       </Debugging>
     </Linking>
   </CompilerOptions>
-  <Debugging>
-    <Exceptions>
-      <Item>
-        <Name Value="ETOMLException"/>
-      </Item>
-      <Item>
-        <Name Value="EFieldInvalid"/>
-      </Item>
-      <Item>
-        <Name Value="TLauncher.Exception"/>
-      </Item>
-      <Item>
-        <Name Value="ERuntimeWarning"/>
-      </Item>
-      <Item>
-        <Name Value="ERuntimeError"/>
-      </Item>
-    </Exceptions>
-  </Debugging>
 </CONFIG>

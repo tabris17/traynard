@@ -1225,6 +1225,8 @@ begin
   {$ENDIF}
 
   Window := FindWindowOnDesktop(Handle);
+  if FTray.FWindows.ContainsKey(Window.Handle) then
+    raise Exception.Create(ERROR_ALREADY_MINIMIZED);
   { #todo : Lazarus IDE compatible }
   //EnumWindows(@MinimizeOwnedWindowsProc, Window.Handle);
   if ShowWindow(Window.Handle, SW_HIDE) then
@@ -1268,6 +1270,10 @@ begin
   ShowWindow(Handle, SW_RESTORE);
   SetForegroundWindow(Handle);
 
+  FTray.FPONotifyObservers(Self, ooDeleteItem, Pointer(Handle));
+  FTray.FWindows.Remove(Handle);
+  TrayChanged;
+
   if not FRestoredWindows.Contains(Handle) then FRestoredWindows.Add(Handle);
 end;
 
@@ -1300,14 +1306,14 @@ end;
 
 function TWindowManager.TryRestoreAllWindows: integer;
 var
-  Window: TWindow;
+  Handle: HWND;
 begin
   Result := 0;
 
-  for Window in FTray.FWindows.Values do
+  for Handle in FTray.FWindows.Keys.ToArray do
   begin
     try
-      RestoreWindow(Window.Handle);
+      RestoreWindow(Handle);
       Inc(Result);
     except
       { pass }

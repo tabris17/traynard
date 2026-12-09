@@ -109,6 +109,8 @@ var
   Rule: TRule;
   HotkeyLauncherEntry: TLauncher.THotkeyEntry;
   FoundOnDesktop: boolean;
+  HandlesToRestore: array of HWND;
+  i: integer;
 begin
   if HotkeyID >= Length(FHotkeys) then Exit;
 
@@ -133,11 +135,15 @@ begin
       end;
       if not FoundOnDesktop then
       begin
+        SetLength(HandlesToRestore, 0);
         for Window in WindowManager.Tray do
-        begin
           if Rules.Match(Window, Rule) then
-            WindowManager.TryRestoreWindow(Window.Handle);
-        end;
+          begin
+            SetLength(HandlesToRestore, Length(HandlesToRestore) + 1);
+            HandlesToRestore[High(HandlesToRestore)] := Window.Handle;
+          end;
+        for i := 0 to High(HandlesToRestore) do
+          WindowManager.TryRestoreWindow(HandlesToRestore[i]);
       end;
     end;
   end;

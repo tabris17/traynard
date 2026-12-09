@@ -38,6 +38,7 @@ resourcestring
   ERROR_WINDOW_NOT_FOUND              = 'Window not found';
   ERROR_RESTORE_WINDOW                = 'Failed to restore window';
   ERROR_UWP_WINDOW                    = 'Unable to minimize the UWP app window';
+  ERROR_ALREADY_MINIMIZED             = 'Window is already minimized in the tray';
   ERROR_PARSE_TOML_FILE               = 'Failed to parse TOML file "%s"';
   ERROR_INSTALL_HOOK                  = 'Failed to install hook';
   ERROR_UNINSTALL_HOOK                = 'Failed to uninstall hook';

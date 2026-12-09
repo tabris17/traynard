@@ -402,6 +402,9 @@ begin
       Tag := Window.Handle;
     end;
     Clear;
+    FRestoreGroupMenuItem := TMenuItem.Create(Self);
+    FRestoreGroupMenuItem.Caption := MENU_ITEM_RESTORE_GROUP;
+    FRestoreGroupMenuItem.OnClick := @RestoreGroupMenuItemClick;
   end;
 end;
 

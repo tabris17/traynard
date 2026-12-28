@@ -33,10 +33,13 @@ inherited PageOptions: TPageOptions
     AnchorSideTop.Side = asrBottom
     Left = 10
     Height = 21
+    Hint = 'Start Traynard when you sign in to Windows.'
     Top = 27
     Width = 168
     BorderSpacing.Top = 10
     Caption = 'Autorun at system startup'
+    ParentShowHint = False
+    ShowHint = True
     TabOrder = 1
     OnChange = CheckBoxAutorunChange
   end
@@ -61,11 +64,14 @@ inherited PageOptions: TPageOptions
     AnchorSideTop.Side = asrBottom
     Left = 10
     Height = 21
+    Hint = 'If disabled, Traynard starts with only its tray icon.'
     Top = 79
     Width = 178
     BorderSpacing.Left = 10
     BorderSpacing.Top = 5
     Caption = 'Show main window on start'
+    ParentShowHint = False
+    ShowHint = True
     TabOrder = 3
     OnChange = CheckBoxShowMainWindowChange
   end
@@ -105,10 +111,13 @@ inherited PageOptions: TPageOptions
     AnchorSideTop.Side = asrBottom
     Left = 10
     Height = 21
+    Hint = 'Also used by rules and launcher entries whose notification is set to "Follow global settings".'
     Top = 157
     Width = 306
     BorderSpacing.Top = 5
     Caption = 'Show notification when window is auto-minimized'
+    ParentShowHint = False
+    ShowHint = True
     TabOrder = 6
     OnChange = CheckBoxNotificationChange
   end
@@ -213,9 +222,12 @@ inherited PageOptions: TPageOptions
       AnchorSideTop.Side = asrCenter
       Left = 0
       Height = 17
+      Hint = 'Used by rules and launcher entries set to "Follow global settings".'
       Top = 3
       Width = 115
       Caption = 'Default minimize to:'
+      ParentShowHint = False
+      ShowHint = True
     end
     object RadioButtonTrayMenu: TRadioButton
       AnchorSideLeft.Control = LabelDefaultMinimizeTo
@@ -224,10 +236,13 @@ inherited PageOptions: TPageOptions
       AnchorSideTop.Side = asrCenter
       Left = 135
       Height = 21
+      Hint = 'The window is listed in the Traynard icon menu.'
       Top = 1
       Width = 80
       BorderSpacing.Left = 20
       Caption = 'Tray Menu'
+      ParentShowHint = False
+      ShowHint = True
       TabOrder = 0
       OnChange = DefaultTrayPositionChange
     end
@@ -238,10 +253,13 @@ inherited PageOptions: TPageOptions
       AnchorSideTop.Side = asrCenter
       Left = 225
       Height = 21
+      Hint = 'The window gets its own tray icon.'
       Top = 1
       Width = 72
       BorderSpacing.Left = 10
       Caption = 'Tray Icon'
+      ParentShowHint = False
+      ShowHint = True
       TabOrder = 1
       OnChange = DefaultTrayPositionChange
     end
@@ -436,10 +454,13 @@ inherited PageOptions: TPageOptions
     AnchorSideTop.Side = asrBottom
     Left = 10
     Height = 21
+    Hint = 'When you minimize a window, send it to the tray if it is marked as "Auto-minimize" or matches a rule or launcher entry that triggers on "Window minimizing".'#13#10'Other windows are not affected. If disabled, "Window minimizing" never triggers.'
     Top = 706
     Width = 185
     BorderSpacing.Top = 5
     Caption = 'Enable auto-minimize to tray'
+    ParentShowHint = False
+    ShowHint = True
     TabOrder = 18
     OnChange = CheckBoxAutoMinimizeChange
   end
@@ -448,10 +469,13 @@ inherited PageOptions: TPageOptions
     AnchorSideTop.Side = asrBottom
     Left = 10
     Height = 21
+    Hint = 'Turn all custom rules on or off. Your rules are kept when this is disabled.'
     Top = 732
     Width = 135
     BorderSpacing.Top = 5
     Caption = 'Enable custom rules'
+    ParentShowHint = False
+    ShowHint = True
     TabOrder = 19
     OnChange = CheckBoxUseRulesChange
   end
@@ -475,11 +499,14 @@ inherited PageOptions: TPageOptions
     AnchorSideTop.Side = asrBottom
     Left = 26
     Height = 21
+    Hint = 'When Traynard starts, also apply rules that trigger on "Window creation" or "Window title change" to windows that are already open.'
     Top = 758
     Width = 261
     BorderSpacing.Top = 5
     Caption = 'Apply rules to existing windows at startup'
     Enabled = False
+    ParentShowHint = False
+    ShowHint = True
     TabOrder = 20
     OnChange = CheckBoxRuleOnStartupChange
   end
@@ -503,10 +530,13 @@ inherited PageOptions: TPageOptions
     AnchorSideTop.Side = asrBottom
     Left = 10
     Height = 21
+    Hint = 'Start applications from Traynard and send their windows to the tray.'
     Top = 816
     Width = 110
     BorderSpacing.Top = 5
     Caption = 'Enable launcher'
+    ParentShowHint = False
+    ShowHint = True
     TabOrder = 22
     OnChange = CheckBoxLauncherChange
   end

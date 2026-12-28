@@ -10,7 +10,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "X-Language-Name: 臺灣正體\n"
-"X-Generator: Poedit 3.9\n"
+"X-Generator: Poedit 3.10\n"
 
 #: tformbackground.actionapplyrules.caption
 msgid "Apply Rules"
@@ -532,9 +532,24 @@ msgstr "編輯規則"
 msgid "Enable auto-minimize to tray"
 msgstr "啟用自動最小化到托盤"
 
+#: tpageoptions.checkboxautominimize.hint
+msgid ""
+"When you minimize a window, send it to the tray if it is marked as \"Auto-"
+"minimize\" or matches a rule or launcher entry that triggers on \"Window "
+"minimizing\".\n"
+"Other windows are not affected. If disabled, \"Window minimizing\" never "
+"triggers."
+msgstr ""
+"當你最小化視窗時，若該視窗標記為「自動最小化」，或匹配以「視窗最小化」觸發的規則或啟動項目，則將其最小化到托盤。\n"
+"其他視窗不受影響。停用後，「視窗最小化」將不會觸發。"
+
 #: tpageoptions.checkboxautorun.caption
 msgid "Autorun at system startup"
 msgstr "隨系統啟動自動執行"
+
+#: tpageoptions.checkboxautorun.hint
+msgid "Start Traynard when you sign in to Windows."
+msgstr "登入 Windows 時啟動 Traynard。"
 
 #: tpageoptions.checkboxhighlight.caption
 msgctxt "tpageoptions.checkboxhighlight.caption"
@@ -554,6 +569,10 @@ msgstr "啟用後，同一應用程式的所有視窗圖示會合併成一個系
 #: tpageoptions.checkboxlauncher.caption
 msgid "Enable launcher"
 msgstr "啟用啟動器"
+
+#: tpageoptions.checkboxlauncher.hint
+msgid "Start applications from Traynard and send their windows to the tray."
+msgstr "從 Traynard 啟動應用程式，並將其視窗最小化到托盤。"
 
 #: tpageoptions.checkboxmenugrouped.caption
 msgid "Group tray menu items by application"
@@ -581,9 +600,21 @@ msgstr ""
 msgid "Show notification when window is auto-minimized"
 msgstr "視窗自動最小化到托盤時顯示通知"
 
+#: tpageoptions.checkboxnotification.hint
+msgid ""
+"Also used by rules and launcher entries whose notification is set to "
+"\"Follow global settings\"."
+msgstr "亦用於通知設定為「遵循全域設定」的規則及啟動項目。"
+
 #: tpageoptions.checkboxruleonstartup.caption
 msgid "Apply rules to existing windows at startup"
 msgstr "程式啟動時套用規則到現有視窗"
+
+#: tpageoptions.checkboxruleonstartup.hint
+msgid ""
+"When Traynard starts, also apply rules that trigger on \"Window creation\" "
+"or \"Window title change\" to windows that are already open."
+msgstr "Traynard 啟動時，亦會將以「視窗建立」或「視窗標題變更」觸發的規則套用至已開啟的視窗。"
 
 #: tpageoptions.checkboxrunasadmin.caption
 msgid "Run as administrator"
@@ -602,9 +633,18 @@ msgstr ""
 msgid "Show main window on start"
 msgstr "啟動時顯示主視窗"
 
+#: tpageoptions.checkboxshowmainwindow.hint
+msgid "If disabled, Traynard starts with only its tray icon."
+msgstr "若停用，Traynard 啟動時只會顯示托盤圖示。"
+
 #: tpageoptions.checkboxuserules.caption
 msgid "Enable custom rules"
 msgstr "啟用自訂規則"
+
+#: tpageoptions.checkboxuserules.hint
+msgid ""
+"Turn all custom rules on or off. Your rules are kept when this is disabled."
+msgstr "開啟或關閉所有自訂規則。停用後規則仍會保留。"
 
 #: tpageoptions.checkgroupsystemmenu.caption
 msgid "Window System Menu"
@@ -634,6 +674,10 @@ msgstr "設定資料夾"
 #: tpageoptions.labeldefaultminimizeto.caption
 msgid "Default minimize to:"
 msgstr "預設最小化至:"
+
+#: tpageoptions.labeldefaultminimizeto.hint
+msgid "Used by rules and launcher entries set to \"Follow global settings\"."
+msgstr "用於設定為「遵循全域設定」的規則及啟動項目。"
 
 #: tpageoptions.labelhighlightcolor.caption
 msgctxt "tpageoptions.labelhighlightcolor.caption"
@@ -665,10 +709,20 @@ msgctxt "tpageoptions.radiobuttontrayicon.caption"
 msgid "Tray Icon"
 msgstr "托盤圖示"
 
+#: tpageoptions.radiobuttontrayicon.hint
+msgctxt "tpageoptions.radiobuttontrayicon.hint"
+msgid "The window gets its own tray icon."
+msgstr "該視窗會有專屬的托盤圖示。"
+
 #: tpageoptions.radiobuttontraymenu.caption
 msgctxt "tpageoptions.radiobuttontraymenu.caption"
 msgid "Tray Menu"
 msgstr "托盤選單"
+
+#: tpageoptions.radiobuttontraymenu.hint
+msgctxt "tpageoptions.radiobuttontraymenu.hint"
+msgid "The window is listed in the Traynard icon menu."
+msgstr "該視窗會顯示在 Traynard 的圖示選單中。"
 
 #: tpagerules.actionclose.caption
 msgctxt "tpagerules.actionclose.caption"
@@ -710,6 +764,10 @@ msgctxt "tpagerules.checkgrouptriggeron.caption"
 msgid "Trigger on"
 msgstr "觸發條件"
 
+#: tpagerules.checkgrouptriggeron.hint
+msgid "When to send the window to the tray. You can choose more than one."
+msgstr "何時將視窗最小化到托盤。可多選。"
+
 #: tpagerules.editapppath.texthint
 msgid "Window owner process file path"
 msgstr "視窗所屬程序的檔案路徑"
@@ -736,6 +794,15 @@ msgstr "快速鍵"
 msgid "Application Path:"
 msgstr "應用程式路徑:"
 
+#: tpagerules.labelapppath.hint
+msgid ""
+"Full path of the program that owns the window. Matching is case-sensitive.\n"
+"To match every window of an application, use its path here and \"Any\" for "
+"title and class."
+msgstr ""
+"擁有該視窗的程式的完整路徑。匹配會區分大小寫。\n"
+"若要匹配應用程式的所有視窗，請在此填寫其路徑，並將標題及類別設為「任意」。"
+
 #: tpagerules.labelhotkey.hint
 msgid "Hotkey already in use"
 msgstr "快速鍵已被使用"
@@ -748,9 +815,25 @@ msgstr "規則名稱:"
 msgid "Window Class:"
 msgstr "視窗類別:"
 
+#: tpagerules.labelwindowclass.hint
+msgid ""
+"Internal name of the window type. Choose \"Any\" to ignore it if you are not "
+"sure."
+msgstr "視窗類型的內部名稱。若不確定，請選擇「任意」以忽略。"
+
 #: tpagerules.labelwindowtitle.caption
 msgid "Window Title:"
 msgstr "視窗標題:"
+
+#: tpagerules.labelwindowtitle.hint
+msgid ""
+"The title must match as well as the class and the path. Matching is case-"
+"sensitive.\n"
+"Titles often change while an application is loading. Choose \"Any\" to "
+"ignore the title."
+msgstr ""
+"標題必須與類別及路徑同時匹配。匹配會區分大小寫。\n"
+"應用程式載入時標題經常變更。請選擇「任意」以忽略標題。"
 
 #: tpagerules.panelwelcome.caption
 msgid "Select a rule from the left list to edit or create a new"
@@ -1089,6 +1172,10 @@ msgctxt "traynard.strings.text_always"
 msgid "Always"
 msgstr "總是"
 
+#: traynard.strings.text_always_hint
+msgid "Notify every time."
+msgstr "每次都通知。"
+
 #: traynard.strings.text_angle_bracketed_auto
 msgctxt "traynard.strings.text_angle_bracketed_auto"
 msgid "<Auto>"
@@ -1124,15 +1211,27 @@ msgctxt "traynard.strings.text_first_time_only"
 msgid "First-time only"
 msgstr "僅首次"
 
+#: traynard.strings.text_first_time_only_hint
+msgid "Notify until the window has been restored from the tray."
+msgstr "通知直到視窗從托盤還原。"
+
 #: traynard.strings.text_follow_global_settings
 msgctxt "traynard.strings.text_follow_global_settings"
 msgid "Follow global settings"
 msgstr "遵循全域設定"
 
+#: traynard.strings.text_follow_global_settings_hint
+msgid "Use the setting in Options."
+msgstr "使用選項中的設定。"
+
 #: traynard.strings.text_hotkey
 msgctxt "traynard.strings.text_hotkey"
 msgid "Hotkey"
 msgstr "快速鍵"
+
+#: traynard.strings.text_hotkey_hint
+msgid "When you press the hotkey set below."
+msgstr "按下下方設定的快速鍵時。"
 
 #: traynard.strings.text_icon
 msgid "Icon"
@@ -1151,6 +1250,10 @@ msgstr "選單"
 msgctxt "traynard.strings.text_never"
 msgid "Never"
 msgstr "從不"
+
+#: traynard.strings.text_never_hint
+msgid "No notification."
+msgstr "不通知。"
 
 #: traynard.strings.text_regex_match
 msgid "Regex match"
@@ -1180,29 +1283,55 @@ msgctxt "traynard.strings.text_tray_icon"
 msgid "Tray Icon"
 msgstr "托盤圖示"
 
+#: traynard.strings.text_tray_icon_hint
+msgctxt "traynard.strings.text_tray_icon_hint"
+msgid "The window gets its own tray icon."
+msgstr "該視窗會有專屬的托盤圖示。"
+
 #: traynard.strings.text_tray_menu
 msgctxt "traynard.strings.text_tray_menu"
 msgid "Tray Menu"
 msgstr "托盤選單"
+
+#: traynard.strings.text_tray_menu_hint
+msgctxt "traynard.strings.text_tray_menu_hint"
+msgid "The window is listed in the Traynard icon menu."
+msgstr "該視窗會顯示在 Traynard 的圖示選單中。"
 
 #: traynard.strings.text_window_creation
 msgctxt "traynard.strings.text_window_creation"
 msgid "Window creation"
 msgstr "視窗建立"
 
+#: traynard.strings.text_window_creation_hint
+msgid "As soon as the window opens."
+msgstr "視窗一開啟時。"
+
 #: traynard.strings.text_window_deactivated
 msgid "Window deactivated"
 msgstr "視窗失去焦點"
+
+#: traynard.strings.text_window_deactivated_hint
+msgid "When you switch to another window."
+msgstr "切換至其他視窗時。"
 
 #: traynard.strings.text_window_minimizing
 msgctxt "traynard.strings.text_window_minimizing"
 msgid "Window minimizing"
 msgstr "視窗最小化"
 
+#: traynard.strings.text_window_minimizing_hint
+msgid "When you minimize it."
+msgstr "最小化該視窗時。"
+
 #: traynard.strings.text_window_title_change
 msgctxt "traynard.strings.text_window_title_change"
 msgid "Window title change"
 msgstr "視窗標題變更"
+
+#: traynard.strings.text_window_title_change_hint
+msgid "When the title changes and matches the rule."
+msgstr "標題變更並匹配規則時。"
 
 #: traynard.strings.text_yes
 msgid "Yes"

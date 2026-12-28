@@ -99,7 +99,9 @@ resourcestring
   TEXT_ANY = 'Any';
 
   TEXT_TRAY_MENU = 'Tray Menu';
+  TEXT_TRAY_MENU_HINT = 'The window is listed in the Traynard icon menu.';
   TEXT_TRAY_ICON = 'Tray Icon';
+  TEXT_TRAY_ICON_HINT = 'The window gets its own tray icon.';
 
   TEXT_ANGLE_BRACKETED_AUTO = '<Auto>';
 
@@ -108,18 +110,27 @@ resourcestring
   TEXT_SYSTEM_MENU_TOPMOST   = 'Add "Always on Top" to every window menu';
 
   TEXT_NEVER = 'Never';
+  TEXT_NEVER_HINT = 'No notification.';
   TEXT_FIRST_TIME_ONLY = 'First-time only';
+  TEXT_FIRST_TIME_ONLY_HINT = 'Notify until the window has been restored from the tray.';
   TEXT_ALWAYS = 'Always';
+  TEXT_ALWAYS_HINT = 'Notify every time.';
   TEXT_FOLLOW_GLOBAL_SETTINGS = 'Follow global settings';
+  TEXT_FOLLOW_GLOBAL_SETTINGS_HINT = 'Use the setting in Options.';
 
   TEXT_AUTOMATIC = 'Automatic';
   TEXT_MANUAL = 'Manual';
 
   TEXT_WINDOW_CREATION = 'Window creation';
+  TEXT_WINDOW_CREATION_HINT = 'As soon as the window opens.';
   TEXT_WINDOW_TITLE_CHANGE = 'Window title change';
+  TEXT_WINDOW_TITLE_CHANGE_HINT = 'When the title changes and matches the rule.';
   TEXT_WINDOW_MINIMIZING = 'Window minimizing';
+  TEXT_WINDOW_MINIMIZING_HINT = 'When you minimize it.';
   TEXT_HOTKEY = 'Hotkey';
+  TEXT_HOTKEY_HINT = 'When you press the hotkey set below.';
   TEXT_WINDOW_DEACTIVATED = 'Window deactivated';
+  TEXT_WINDOW_DEACTIVATED_HINT = 'When you switch to another window.';
   TEXT_BRACKETED_NO_SET = '(no set)';
 
   HOTKEY_MINIMIZE_TO_ICON        = 'Minimize foreground window to tray icon';

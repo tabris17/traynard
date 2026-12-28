@@ -157,11 +157,20 @@ var
   ComboBoxItem: string;
 begin
   for i := 0 to RadioGroupNotification.Items.Count - 1 do
+  begin
     RadioGroupNotification.Items[i] := RULE_NOTIFICATIONS[TRuleNotification(i)];
+    RadioGroupNotification.Buttons[i].Hint := RULE_NOTIFICATION_HINTS[TRuleNotification(i)];
+  end;
   for i := 0 to CheckGroupTriggerOn.Items.Count - 1 do
+  begin
     CheckGroupTriggerOn.Items[i] := RULE_TRIGGER_ON[TWindowAction(i)];
+    CheckGroupTriggerOn.Buttons[i].Hint := RULE_TRIGGER_ON_HINTS[TWindowAction(i)];
+  end;
   for i := 0 to RadioGroupMinimizeTo.Items.Count - 1 do
+  begin
     RadioGroupMinimizeTo.Items[i] := RULE_MINIMIZE_POSITIONS[TRuleMinimizePosition(i)];
+    RadioGroupMinimizeTo.Buttons[i].Hint := RULE_MINIMIZE_POSITION_HINTS[TRuleMinimizePosition(i)];
+  end;
 
   for ComboBox in [ComboBoxWindowTitle, ComboBoxWindowClass, ComboBoxAppPath] do
   begin
@@ -251,6 +260,7 @@ var
   ComboBoxItem, RuleNotification, RuleWindowAction, RuleMinimizePosition: string;
   ComboBoxItemWidth, ComboBoxMaxWidth: integer;
   Rule: TRule;
+  Idx: Integer;
 begin
   inherited;
 
@@ -263,10 +273,16 @@ begin
 
   for RuleNotification in RULE_NOTIFICATIONS do
     RadioGroupNotification.Items.Add(RuleNotification);
+  for Idx := 0 to RadioGroupNotification.Items.Count - 1 do
+    RadioGroupNotification.Buttons[Idx].Hint := RULE_NOTIFICATION_HINTS[TRuleNotification(Idx)];
   for RuleWindowAction in RULE_TRIGGER_ON do
     CheckGroupTriggerOn.Items.Add(RuleWindowAction);
+  for Idx := 0 to CheckGroupTriggerOn.Items.Count - 1 do
+    CheckGroupTriggerOn.Buttons[Idx].Hint := RULE_TRIGGER_ON_HINTS[TWindowAction(Idx)];
   for RuleMinimizePosition in RULE_MINIMIZE_POSITIONS do
     RadioGroupMinimizeTo.Items.Add(RuleMinimizePosition);
+  for Idx := 0 to RadioGroupMinimizeTo.Items.Count - 1 do
+    RadioGroupMinimizeTo.Buttons[Idx].Hint := RULE_MINIMIZE_POSITION_HINTS[TRuleMinimizePosition(Idx)];
 
   for ComboBox in [ComboBoxWindowTitle, ComboBoxWindowClass, ComboBoxAppPath] do
   begin

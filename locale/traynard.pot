@@ -526,8 +526,18 @@ msgstr ""
 msgid "Enable auto-minimize to tray"
 msgstr ""
 
+#: tpageoptions.checkboxautominimize.hint
+msgid ""
+"When you minimize a window, send it to the tray if it is marked as \"Auto-minimize\" or matches a rule or launcher entry that triggers on \"Window minimizing\".\n"
+"Other windows are not affected. If disabled, \"Window minimizing\" never triggers."
+msgstr ""
+
 #: tpageoptions.checkboxautorun.caption
 msgid "Autorun at system startup"
+msgstr ""
+
+#: tpageoptions.checkboxautorun.hint
+msgid "Start Traynard when you sign in to Windows."
 msgstr ""
 
 #: tpageoptions.checkboxhighlight.caption
@@ -545,6 +555,10 @@ msgstr ""
 
 #: tpageoptions.checkboxlauncher.caption
 msgid "Enable launcher"
+msgstr ""
+
+#: tpageoptions.checkboxlauncher.hint
+msgid "Start applications from Traynard and send their windows to the tray."
 msgstr ""
 
 #: tpageoptions.checkboxmenugrouped.caption
@@ -569,8 +583,16 @@ msgstr ""
 msgid "Show notification when window is auto-minimized"
 msgstr ""
 
+#: tpageoptions.checkboxnotification.hint
+msgid "Also used by rules and launcher entries whose notification is set to \"Follow global settings\"."
+msgstr ""
+
 #: tpageoptions.checkboxruleonstartup.caption
 msgid "Apply rules to existing windows at startup"
+msgstr ""
+
+#: tpageoptions.checkboxruleonstartup.hint
+msgid "When Traynard starts, also apply rules that trigger on \"Window creation\" or \"Window title change\" to windows that are already open."
 msgstr ""
 
 #: tpageoptions.checkboxrunasadmin.caption
@@ -587,8 +609,16 @@ msgstr ""
 msgid "Show main window on start"
 msgstr ""
 
+#: tpageoptions.checkboxshowmainwindow.hint
+msgid "If disabled, Traynard starts with only its tray icon."
+msgstr ""
+
 #: tpageoptions.checkboxuserules.caption
 msgid "Enable custom rules"
+msgstr ""
+
+#: tpageoptions.checkboxuserules.hint
+msgid "Turn all custom rules on or off. Your rules are kept when this is disabled."
 msgstr ""
 
 #: tpageoptions.checkgroupsystemmenu.caption
@@ -618,6 +648,10 @@ msgstr ""
 
 #: tpageoptions.labeldefaultminimizeto.caption
 msgid "Default minimize to:"
+msgstr ""
+
+#: tpageoptions.labeldefaultminimizeto.hint
+msgid "Used by rules and launcher entries set to \"Follow global settings\"."
 msgstr ""
 
 #: tpageoptions.labelhighlightcolor.caption
@@ -650,9 +684,19 @@ msgctxt "tpageoptions.radiobuttontrayicon.caption"
 msgid "Tray Icon"
 msgstr ""
 
+#: tpageoptions.radiobuttontrayicon.hint
+msgctxt "tpageoptions.radiobuttontrayicon.hint"
+msgid "The window gets its own tray icon."
+msgstr ""
+
 #: tpageoptions.radiobuttontraymenu.caption
 msgctxt "tpageoptions.radiobuttontraymenu.caption"
 msgid "Tray Menu"
+msgstr ""
+
+#: tpageoptions.radiobuttontraymenu.hint
+msgctxt "tpageoptions.radiobuttontraymenu.hint"
+msgid "The window is listed in the Traynard icon menu."
 msgstr ""
 
 #: tpagerules.actionclose.caption
@@ -695,6 +739,10 @@ msgctxt "tpagerules.checkgrouptriggeron.caption"
 msgid "Trigger on"
 msgstr ""
 
+#: tpagerules.checkgrouptriggeron.hint
+msgid "When to send the window to the tray. You can choose more than one."
+msgstr ""
+
 #: tpagerules.editapppath.texthint
 msgid "Window owner process file path"
 msgstr ""
@@ -721,6 +769,12 @@ msgstr ""
 msgid "Application Path:"
 msgstr ""
 
+#: tpagerules.labelapppath.hint
+msgid ""
+"Full path of the program that owns the window. Matching is case-sensitive.\n"
+"To match every window of an application, use its path here and \"Any\" for title and class."
+msgstr ""
+
 #: tpagerules.labelhotkey.hint
 msgid "Hotkey already in use"
 msgstr ""
@@ -733,8 +787,18 @@ msgstr ""
 msgid "Window Class:"
 msgstr ""
 
+#: tpagerules.labelwindowclass.hint
+msgid "Internal name of the window type. Choose \"Any\" to ignore it if you are not sure."
+msgstr ""
+
 #: tpagerules.labelwindowtitle.caption
 msgid "Window Title:"
+msgstr ""
+
+#: tpagerules.labelwindowtitle.hint
+msgid ""
+"The title must match as well as the class and the path. Matching is case-sensitive.\n"
+"Titles often change while an application is loading. Choose \"Any\" to ignore the title."
 msgstr ""
 
 #: tpagerules.panelwelcome.caption
@@ -1067,6 +1131,10 @@ msgctxt "traynard.strings.text_always"
 msgid "Always"
 msgstr ""
 
+#: traynard.strings.text_always_hint
+msgid "Notify every time."
+msgstr ""
+
 #: traynard.strings.text_angle_bracketed_auto
 msgctxt "traynard.strings.text_angle_bracketed_auto"
 msgid "<Auto>"
@@ -1102,14 +1170,26 @@ msgctxt "traynard.strings.text_first_time_only"
 msgid "First-time only"
 msgstr ""
 
+#: traynard.strings.text_first_time_only_hint
+msgid "Notify until the window has been restored from the tray."
+msgstr ""
+
 #: traynard.strings.text_follow_global_settings
 msgctxt "traynard.strings.text_follow_global_settings"
 msgid "Follow global settings"
 msgstr ""
 
+#: traynard.strings.text_follow_global_settings_hint
+msgid "Use the setting in Options."
+msgstr ""
+
 #: traynard.strings.text_hotkey
 msgctxt "traynard.strings.text_hotkey"
 msgid "Hotkey"
+msgstr ""
+
+#: traynard.strings.text_hotkey_hint
+msgid "When you press the hotkey set below."
 msgstr ""
 
 #: traynard.strings.text_icon
@@ -1128,6 +1208,10 @@ msgstr ""
 #: traynard.strings.text_never
 msgctxt "traynard.strings.text_never"
 msgid "Never"
+msgstr ""
+
+#: traynard.strings.text_never_hint
+msgid "No notification."
 msgstr ""
 
 #: traynard.strings.text_regex_match
@@ -1158,9 +1242,19 @@ msgctxt "traynard.strings.text_tray_icon"
 msgid "Tray Icon"
 msgstr ""
 
+#: traynard.strings.text_tray_icon_hint
+msgctxt "traynard.strings.text_tray_icon_hint"
+msgid "The window gets its own tray icon."
+msgstr ""
+
 #: traynard.strings.text_tray_menu
 msgctxt "traynard.strings.text_tray_menu"
 msgid "Tray Menu"
+msgstr ""
+
+#: traynard.strings.text_tray_menu_hint
+msgctxt "traynard.strings.text_tray_menu_hint"
+msgid "The window is listed in the Traynard icon menu."
 msgstr ""
 
 #: traynard.strings.text_window_creation
@@ -1168,8 +1262,16 @@ msgctxt "traynard.strings.text_window_creation"
 msgid "Window creation"
 msgstr ""
 
+#: traynard.strings.text_window_creation_hint
+msgid "As soon as the window opens."
+msgstr ""
+
 #: traynard.strings.text_window_deactivated
 msgid "Window deactivated"
+msgstr ""
+
+#: traynard.strings.text_window_deactivated_hint
+msgid "When you switch to another window."
 msgstr ""
 
 #: traynard.strings.text_window_minimizing
@@ -1177,9 +1279,17 @@ msgctxt "traynard.strings.text_window_minimizing"
 msgid "Window minimizing"
 msgstr ""
 
+#: traynard.strings.text_window_minimizing_hint
+msgid "When you minimize it."
+msgstr ""
+
 #: traynard.strings.text_window_title_change
 msgctxt "traynard.strings.text_window_title_change"
 msgid "Window title change"
+msgstr ""
+
+#: traynard.strings.text_window_title_change_hint
+msgid "When the title changes and matches the rule."
 msgstr ""
 
 #: traynard.strings.text_yes

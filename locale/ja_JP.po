@@ -10,7 +10,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "X-Language-Name: 日本語\n"
-"X-Generator: Poedit 3.9\n"
+"X-Generator: Poedit 3.10\n"
 
 #: tformbackground.actionapplyrules.caption
 msgid "Apply Rules"
@@ -532,9 +532,24 @@ msgstr "ルールの編集"
 msgid "Enable auto-minimize to tray"
 msgstr "トレイへの自動最小化を有効化"
 
+#: tpageoptions.checkboxautominimize.hint
+msgid ""
+"When you minimize a window, send it to the tray if it is marked as \"Auto-"
+"minimize\" or matches a rule or launcher entry that triggers on \"Window "
+"minimizing\".\n"
+"Other windows are not affected. If disabled, \"Window minimizing\" never "
+"triggers."
+msgstr ""
+"ウィンドウを最小化したとき、そのウィンドウが「自動最小化」に設定されている場合、または「ウィンドウの最小化」をトリガーとするルールやランチャー項目に一致する場合、そのウィンドウをトレイに送ります。\n"
+"他のウィンドウには影響しません。無効にすると、「ウィンドウの最小化」はトリガーされません。"
+
 #: tpageoptions.checkboxautorun.caption
 msgid "Autorun at system startup"
 msgstr "システム起動時に自動実行"
+
+#: tpageoptions.checkboxautorun.hint
+msgid "Start Traynard when you sign in to Windows."
+msgstr "Windows にサインインしたときに Traynard を起動します。"
 
 #: tpageoptions.checkboxhighlight.caption
 msgctxt "tpageoptions.checkboxhighlight.caption"
@@ -556,6 +571,10 @@ msgstr ""
 #: tpageoptions.checkboxlauncher.caption
 msgid "Enable launcher"
 msgstr "ランチャーを有効化"
+
+#: tpageoptions.checkboxlauncher.hint
+msgid "Start applications from Traynard and send their windows to the tray."
+msgstr "Traynard からアプリケーションを起動し、そのウィンドウをトレイに送ります。"
 
 #: tpageoptions.checkboxmenugrouped.caption
 msgid "Group tray menu items by application"
@@ -585,9 +604,21 @@ msgstr ""
 msgid "Show notification when window is auto-minimized"
 msgstr "ウィンドウの自動最小化時に通知を表示"
 
+#: tpageoptions.checkboxnotification.hint
+msgid ""
+"Also used by rules and launcher entries whose notification is set to "
+"\"Follow global settings\"."
+msgstr "通知が「全体設定に従う」に設定されているルールやランチャー項目でも使用されます。"
+
 #: tpageoptions.checkboxruleonstartup.caption
 msgid "Apply rules to existing windows at startup"
 msgstr "起動時に既存のウィンドウにルールを適用"
+
+#: tpageoptions.checkboxruleonstartup.hint
+msgid ""
+"When Traynard starts, also apply rules that trigger on \"Window creation\" "
+"or \"Window title change\" to windows that are already open."
+msgstr "Traynard の起動時に、「ウィンドウの作成」または「ウィンドウ タイトルの変更」をトリガーとするルールを、既に開いているウィンドウにも適用します。"
 
 #: tpageoptions.checkboxrunasadmin.caption
 msgid "Run as administrator"
@@ -607,9 +638,18 @@ msgstr ""
 msgid "Show main window on start"
 msgstr "起動時にメインウィンドウを表示"
 
+#: tpageoptions.checkboxshowmainwindow.hint
+msgid "If disabled, Traynard starts with only its tray icon."
+msgstr "無効にすると、Traynard はトレイ アイコンのみで起動します。"
+
 #: tpageoptions.checkboxuserules.caption
 msgid "Enable custom rules"
 msgstr "カスタム ルールを有効化"
+
+#: tpageoptions.checkboxuserules.hint
+msgid ""
+"Turn all custom rules on or off. Your rules are kept when this is disabled."
+msgstr "すべてのカスタム ルールを有効または無効にします。無効にしてもルールは保持されます。"
 
 #: tpageoptions.checkgroupsystemmenu.caption
 msgid "Window System Menu"
@@ -639,6 +679,10 @@ msgstr "設定の保存場所"
 #: tpageoptions.labeldefaultminimizeto.caption
 msgid "Default minimize to:"
 msgstr "デフォルトの最小化先:"
+
+#: tpageoptions.labeldefaultminimizeto.hint
+msgid "Used by rules and launcher entries set to \"Follow global settings\"."
+msgstr "「全体設定に従う」に設定されたルールやランチャー項目で使用されます。"
 
 #: tpageoptions.labelhighlightcolor.caption
 msgctxt "tpageoptions.labelhighlightcolor.caption"
@@ -670,10 +714,20 @@ msgctxt "tpageoptions.radiobuttontrayicon.caption"
 msgid "Tray Icon"
 msgstr "トレイ アイコン"
 
+#: tpageoptions.radiobuttontrayicon.hint
+msgctxt "tpageoptions.radiobuttontrayicon.hint"
+msgid "The window gets its own tray icon."
+msgstr "ウィンドウ専用のトレイ アイコンが作成されます。"
+
 #: tpageoptions.radiobuttontraymenu.caption
 msgctxt "tpageoptions.radiobuttontraymenu.caption"
 msgid "Tray Menu"
 msgstr "トレイ メニュー"
+
+#: tpageoptions.radiobuttontraymenu.hint
+msgctxt "tpageoptions.radiobuttontraymenu.hint"
+msgid "The window is listed in the Traynard icon menu."
+msgstr "ウィンドウが Traynard のアイコン メニューに表示されます。"
 
 #: tpagerules.actionclose.caption
 msgctxt "tpagerules.actionclose.caption"
@@ -715,6 +769,10 @@ msgctxt "tpagerules.checkgrouptriggeron.caption"
 msgid "Trigger on"
 msgstr "トリガー条件"
 
+#: tpagerules.checkgrouptriggeron.hint
+msgid "When to send the window to the tray. You can choose more than one."
+msgstr "ウィンドウをトレイに送るタイミングです。複数選択できます。"
+
 #: tpagerules.editapppath.texthint
 msgid "Window owner process file path"
 msgstr "ウィンドウを所有するプロセスのファイル パス"
@@ -741,6 +799,15 @@ msgstr "ホットキー"
 msgid "Application Path:"
 msgstr "アプリケーションのパス:"
 
+#: tpagerules.labelapppath.hint
+msgid ""
+"Full path of the program that owns the window. Matching is case-sensitive.\n"
+"To match every window of an application, use its path here and \"Any\" for "
+"title and class."
+msgstr ""
+"ウィンドウを所有するプログラムのフル パスです。一致の判定では大文字と小文字を区別します。\n"
+"アプリケーションのすべてのウィンドウに一致させるには、ここにそのパスを入力し、タイトルとクラスには「任意」を選択します。"
+
 #: tpagerules.labelhotkey.hint
 msgid "Hotkey already in use"
 msgstr "このホットキーは既に使用されています"
@@ -753,9 +820,25 @@ msgstr "ルール名:"
 msgid "Window Class:"
 msgstr "ウィンドウ クラス:"
 
+#: tpagerules.labelwindowclass.hint
+msgid ""
+"Internal name of the window type. Choose \"Any\" to ignore it if you are not "
+"sure."
+msgstr "ウィンドウの種類の内部名です。よく分からない場合は「任意」を選択して無視してください。"
+
 #: tpagerules.labelwindowtitle.caption
 msgid "Window Title:"
 msgstr "ウィンドウ タイトル:"
+
+#: tpagerules.labelwindowtitle.hint
+msgid ""
+"The title must match as well as the class and the path. Matching is case-"
+"sensitive.\n"
+"Titles often change while an application is loading. Choose \"Any\" to "
+"ignore the title."
+msgstr ""
+"タイトルはクラスとパスの両方に一致する必要があります。一致の判定では大文字と小文字を区別します。\n"
+"アプリケーションの読み込み中はタイトルが頻繁に変更されます。タイトルを無視するには「任意」を選択してください。"
 
 #: tpagerules.panelwelcome.caption
 msgid "Select a rule from the left list to edit or create a new"
@@ -1095,6 +1178,10 @@ msgctxt "traynard.strings.text_always"
 msgid "Always"
 msgstr "常に"
 
+#: traynard.strings.text_always_hint
+msgid "Notify every time."
+msgstr "毎回通知します。"
+
 #: traynard.strings.text_angle_bracketed_auto
 msgctxt "traynard.strings.text_angle_bracketed_auto"
 msgid "<Auto>"
@@ -1130,15 +1217,27 @@ msgctxt "traynard.strings.text_first_time_only"
 msgid "First-time only"
 msgstr "初回のみ"
 
+#: traynard.strings.text_first_time_only_hint
+msgid "Notify until the window has been restored from the tray."
+msgstr "ウィンドウがトレイから復元されるまで通知します。"
+
 #: traynard.strings.text_follow_global_settings
 msgctxt "traynard.strings.text_follow_global_settings"
 msgid "Follow global settings"
 msgstr "全体設定に従う"
 
+#: traynard.strings.text_follow_global_settings_hint
+msgid "Use the setting in Options."
+msgstr "設定の値を使用します。"
+
 #: traynard.strings.text_hotkey
 msgctxt "traynard.strings.text_hotkey"
 msgid "Hotkey"
 msgstr "ホットキー"
+
+#: traynard.strings.text_hotkey_hint
+msgid "When you press the hotkey set below."
+msgstr "以下で設定したホットキーを押したとき。"
 
 #: traynard.strings.text_icon
 msgid "Icon"
@@ -1157,6 +1256,10 @@ msgstr "メニュー"
 msgctxt "traynard.strings.text_never"
 msgid "Never"
 msgstr "しない"
+
+#: traynard.strings.text_never_hint
+msgid "No notification."
+msgstr "通知しません。"
 
 #: traynard.strings.text_regex_match
 msgid "Regex match"
@@ -1186,29 +1289,55 @@ msgctxt "traynard.strings.text_tray_icon"
 msgid "Tray Icon"
 msgstr "トレイ アイコン"
 
+#: traynard.strings.text_tray_icon_hint
+msgctxt "traynard.strings.text_tray_icon_hint"
+msgid "The window gets its own tray icon."
+msgstr "ウィンドウ専用のトレイ アイコンが作成されます。"
+
 #: traynard.strings.text_tray_menu
 msgctxt "traynard.strings.text_tray_menu"
 msgid "Tray Menu"
 msgstr "トレイ メニュー"
+
+#: traynard.strings.text_tray_menu_hint
+msgctxt "traynard.strings.text_tray_menu_hint"
+msgid "The window is listed in the Traynard icon menu."
+msgstr "ウィンドウが Traynard のアイコン メニューに表示されます。"
 
 #: traynard.strings.text_window_creation
 msgctxt "traynard.strings.text_window_creation"
 msgid "Window creation"
 msgstr "ウィンドウの作成"
 
+#: traynard.strings.text_window_creation_hint
+msgid "As soon as the window opens."
+msgstr "ウィンドウが開いた直後。"
+
 #: traynard.strings.text_window_deactivated
 msgid "Window deactivated"
 msgstr "ウィンドウの非アクティブ化"
+
+#: traynard.strings.text_window_deactivated_hint
+msgid "When you switch to another window."
+msgstr "別のウィンドウに切り替えたとき。"
 
 #: traynard.strings.text_window_minimizing
 msgctxt "traynard.strings.text_window_minimizing"
 msgid "Window minimizing"
 msgstr "ウィンドウの最小化"
 
+#: traynard.strings.text_window_minimizing_hint
+msgid "When you minimize it."
+msgstr "ウィンドウを最小化したとき。"
+
 #: traynard.strings.text_window_title_change
 msgctxt "traynard.strings.text_window_title_change"
 msgid "Window title change"
 msgstr "ウィンドウ タイトルの変更"
+
+#: traynard.strings.text_window_title_change_hint
+msgid "When the title changes and matches the rule."
+msgstr "タイトルが変更されてルールに一致したとき。"
 
 #: traynard.strings.text_yes
 msgid "Yes"

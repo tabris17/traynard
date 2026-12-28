@@ -199,12 +199,15 @@ inherited PageRules: TPageRules
           AnchorSideTop.Side = asrBottom
           Left = 10
           Height = 17
+          Hint = 'The title must match as well as the class and the path. Matching is case-sensitive.'#13#10'Titles often change while an application is loading. Choose "Any" to ignore the title.'
           Top = 64
           Width = 78
           BorderSpacing.Left = 10
           BorderSpacing.Top = 10
           BorderSpacing.Right = 10
           Caption = 'Window Title:'
+          ParentShowHint = False
+          ShowHint = True
         end
         object EditWindowTitle: TEdit
           AnchorSideLeft.Control = ComboBoxWindowTitle
@@ -232,11 +235,14 @@ inherited PageRules: TPageRules
           AnchorSideTop.Side = asrBottom
           Left = 10
           Height = 17
+          Hint = 'Internal name of the window type. Choose "Any" to ignore it if you are not sure.'
           Top = 118
           Width = 84
           BorderSpacing.Left = 10
           BorderSpacing.Top = 10
           Caption = 'Window Class:'
+          ParentShowHint = False
+          ShowHint = True
         end
         object EditWindowClass: TEdit
           AnchorSideLeft.Control = ComboBoxWindowClass
@@ -265,11 +271,14 @@ inherited PageRules: TPageRules
           AnchorSideRight.Side = asrBottom
           Left = 10
           Height = 17
+          Hint = 'Full path of the program that owns the window. Matching is case-sensitive.'#13#10'To match every window of an application, use its path here and "Any" for title and class.'
           Top = 172
           Width = 97
           BorderSpacing.Left = 10
           BorderSpacing.Top = 10
           Caption = 'Application Path:'
+          ParentShowHint = False
+          ShowHint = True
         end
         object EditAppPath: TEdit
           AnchorSideLeft.Control = ComboBoxAppPath
@@ -320,6 +329,8 @@ inherited PageRules: TPageRules
           Columns = 4
           Constraints.MaxWidth = 600
           Constraints.MinHeight = 50
+          ParentShowHint = False
+          ShowHint = True
           TabOrder = 7
           OnSelectionChanged = RuleChange
         end
@@ -376,6 +387,7 @@ inherited PageRules: TPageRules
           AnchorSideRight.Side = asrBottom
           Left = 10
           Height = 50
+          Hint = 'When to send the window to the tray. You can choose more than one.'
           Top = 286
           Width = 359
           Anchors = [akTop, akLeft, akRight]
@@ -397,6 +409,8 @@ inherited PageRules: TPageRules
           Columns = 3
           Constraints.MaxWidth = 600
           Constraints.MinHeight = 50
+          ParentShowHint = False
+          ShowHint = True
           TabOrder = 8
           OnItemClick = CheckItemClick
         end
@@ -498,6 +512,8 @@ inherited PageRules: TPageRules
           Columns = 3
           Constraints.MaxWidth = 600
           Constraints.MinHeight = 50
+          ParentShowHint = False
+          ShowHint = True
           TabOrder = 10
           OnSelectionChanged = RuleChange
         end

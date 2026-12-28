@@ -1,0 +1,6 @@
+{"version":1,"strings":[
+{"hash":9590227,"name":"tformdelay.caption","sourcebytes":[68,101,108,97,121,32,83,101,116,116,105,110,103,115],"value":"Delay Settings"},
+{"hash":49471578,"name":"tformdelay.labeldelay.caption","sourcebytes":[68,101,108,97,121,32,40,115,101,99,111,110,100,115,41,58],"value":"Delay (seconds):"},
+{"hash":1339,"name":"tformdelay.buttonok.caption","sourcebytes":[79,75],"value":"OK"},
+{"hash":77089212,"name":"tformdelay.buttoncancel.caption","sourcebytes":[67,97,110,99,101,108],"value":"Cancel"}
+]}

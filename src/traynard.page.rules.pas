@@ -35,6 +35,7 @@ type
     EditWindowClass: TEdit;
     EditWindowTitle: TEdit;
     GroupBoxHotkey: TGroupBox;
+    LabelDelay: TLabel;
     LabelHotkey: TLabel;
     LabelAppPath: TLabel;
     LabelRuleName: TLabel;
@@ -57,6 +58,7 @@ type
     procedure ButtonHotkeyBindClick(Sender: TObject);
     procedure ButtonHotkeyClearClick(Sender: TObject);
     procedure CheckItemClick(Sender: TObject; Index: integer);
+    procedure LabelDelayClick(Sender: TObject);
     procedure ComboBoxAppPathChange(Sender: TObject);
     procedure ComboBoxWindowClassChange(Sender: TObject);
     procedure ComboBoxWindowTitleChange(Sender: TObject);
@@ -74,6 +76,7 @@ type
     FComboBoxWindowClassItemIndex: longint;
     FComboBoxAppPathItemIndex: longint;
     FHotkey: THotkey;
+    FDelay: Integer;
     procedure SetEditState(AValue: TEditState);
     procedure SetUnsaved(AValue: boolean);
     procedure ToggleEditor(AEnabled: boolean);
@@ -81,6 +84,7 @@ type
     procedure LanguageChanged(Sender: TObject);
     procedure RestoreLabelHotkey;
     procedure TestHotkey(constref Hotkey: THotkey);
+    procedure UpdateLabelDelay;
   public
     property Unsaved: boolean read FUnsaved write SetUnsaved;
     property EditState: TEditState read FEditState write SetEditState;
@@ -94,7 +98,8 @@ type
 implementation
 
 uses
-  Windows, Traynard.Strings, Traynard.Rule, Traynard.Form.Main, Traynard.Helpers, Traynard.Settings, Traynard.Form.Hotkey;
+  Windows, Traynard.Strings, Traynard.Rule, Traynard.Form.Main, Traynard.Helpers, Traynard.Settings, Traynard.Form.Hotkey,
+  Traynard.Form.Delay;
 
 {$R *.lfm}
 
@@ -190,6 +195,74 @@ begin
   ComboBoxWindowTitle.ItemIndex := FComboBoxWindowTitleItemIndex;
   ComboBoxWindowClass.ItemIndex := FComboBoxWindowClassItemIndex;
   ComboBoxAppPath.ItemIndex := FComboBoxAppPathItemIndex;
+  UpdateLabelDelay;
+end;
+
+procedure TPageRules.UpdateLabelDelay;
+const
+  SPACING = 6;
+var
+  Button: TCheckBox;
+  ColumnButton: TCheckBox;
+  Bitmap: Graphics.TBitmap;
+  ReservedWidth, CaptionWidth: Integer;
+  Active: Boolean;
+begin
+  if CheckGroupTriggerOn.Items.Count = 0 then
+  begin
+    LabelDelay.Visible := False;
+    Exit;
+  end;
+
+  Active := CheckGroupTriggerOn.Checked[Ord(waCreation)];
+  LabelDelay.Enabled := Active;
+  LabelDelay.ShowHint := Active;
+  if Active then
+  begin
+    LabelDelay.Cursor := crHandPoint;
+    LabelDelay.Font.Color := clHighlight;
+  end
+  else
+  begin
+    LabelDelay.Cursor := crDefault;
+    LabelDelay.Font.Color := clGrayText;
+  end;
+
+  if FDelay > 0 then
+    LabelDelay.Caption := Format(TEXT_DELAY_SET, [FDelay])
+  else
+    LabelDelay.Caption := TEXT_DELAY;
+
+  { Reserve room for the widest caption so changing the delay never shifts the second column. }
+  Bitmap := Graphics.TBitmap.Create;
+  try
+    Bitmap.Canvas.Font.Assign(LabelDelay.Font);
+    ReservedWidth := Bitmap.Canvas.TextWidth(TEXT_DELAY);
+    CaptionWidth := Bitmap.Canvas.TextWidth(Format(TEXT_DELAY_SET, [RULE_DELAY_MAX]));
+    if CaptionWidth > ReservedWidth then ReservedWidth := CaptionWidth;
+    Inc(ReservedWidth, 2);
+  finally
+    Bitmap.Free;
+  end;
+
+  Button := CheckGroupTriggerOn.Buttons[0];
+  if LabelDelay.Parent <> CheckGroupTriggerOn then
+  begin
+    LabelDelay.Parent := CheckGroupTriggerOn;
+    LabelDelay.BorderSpacing.Left := SPACING;
+    LabelDelay.AnchorSideLeft.Control := Button;
+    LabelDelay.AnchorSideLeft.Side := asrRight;
+    LabelDelay.AnchorSideTop.Control := Button;
+    LabelDelay.AnchorSideTop.Side := asrCenter;
+  end;
+  LabelDelay.Left := Button.Left + Button.Width + SPACING;
+  LabelDelay.Top := Button.Top + (Button.Height - LabelDelay.Height) div 2;
+  if CheckGroupTriggerOn.Items.Count > CheckGroupTriggerOn.Columns then
+  begin
+    ColumnButton := CheckGroupTriggerOn.Buttons[CheckGroupTriggerOn.Columns];
+    ColumnButton.BorderSpacing.Right := ReservedWidth + 2 * SPACING;
+  end;
+  LabelDelay.Visible := True;
 end;
 
 procedure TPageRules.RestoreLabelHotkey;
@@ -266,6 +339,7 @@ begin
 
   FUnsaved := False;
   FEditState := esNone;
+  FDelay := 0;
   FOriginalEditWindowTitleMaxWidth := EditWindowTitle.Constraints.MaxWidth;
   FOriginalEditWindowClassMaxWidth := EditWindowClass.Constraints.MaxWidth;
   FOriginalEditAppPathMaxWidth := EditAppPath.Constraints.MaxWidth;
@@ -279,6 +353,7 @@ begin
     CheckGroupTriggerOn.Items.Add(RuleWindowAction);
   for Idx := 0 to CheckGroupTriggerOn.Items.Count - 1 do
     CheckGroupTriggerOn.Buttons[Idx].Hint := RULE_TRIGGER_ON_HINTS[TWindowAction(Idx)];
+  UpdateLabelDelay;
   for RuleMinimizePosition in RULE_MINIMIZE_POSITIONS do
     RadioGroupMinimizeTo.Items.Add(RuleMinimizePosition);
   for Idx := 0 to RadioGroupMinimizeTo.Items.Count - 1 do
@@ -349,6 +424,8 @@ begin
   GroupBoxHotkey.Enabled := False;
   RestoreLabelHotkey;
   FHotkey.Value := 0;
+  FDelay := 0;
+  UpdateLabelDelay;
   ToggleEditor(True);
 end;
 
@@ -405,6 +482,8 @@ begin
     ButtonHotkeyClear.Enabled := True;
     TestHotkey(Rule.Hotkey);
   end;
+  FDelay := Rule.Delay;
+  UpdateLabelDelay;
   ToggleEditor(True);
 
   EditWindowTitle.Enabled := Rule.WindowTitle.Comparison <> rtcAny;
@@ -506,6 +585,7 @@ begin
   end;
   Rule.Position := TRuleMinimizePosition(RadioGroupMinimizeTo.ItemIndex);
   Rule.Hotkey := FHotkey;
+  Rule.Delay := FDelay;
 
   case EditState of
     esNew:
@@ -559,9 +639,38 @@ end;
 
 procedure TPageRules.CheckItemClick(Sender: TObject; Index: integer);
 begin
-  if (Sender = CheckGroupTriggerOn) and (Index = Ord(waHotkey)) then
-    GroupBoxHotkey.Enabled := CheckGroupTriggerOn.Checked[Ord(waHotkey)];
+  if Sender = CheckGroupTriggerOn then
+  begin
+    if Index = Ord(waHotkey) then
+      GroupBoxHotkey.Enabled := CheckGroupTriggerOn.Checked[Ord(waHotkey)]
+    else if Index = Ord(waCreation) then
+      UpdateLabelDelay;
+  end;
   RuleChange(Sender);
+end;
+
+procedure TPageRules.LabelDelayClick(Sender: TObject);
+var
+  FormDelay: TFormDelay;
+  NewDelay: Integer;
+begin
+  if not CheckGroupTriggerOn.Checked[Ord(waCreation)] then Exit;
+  FormDelay := TFormDelay.Create(Self.Owner);
+  try
+    FormDelay.Delay := FDelay;
+    if FormDelay.ShowModal = mrOK then
+    begin
+      NewDelay := FormDelay.Delay;
+      if NewDelay <> FDelay then
+      begin
+        FDelay := NewDelay;
+        UpdateLabelDelay;
+        RuleChange(Sender);
+      end;
+    end;
+  finally
+    FormDelay.Free;
+  end;
 end;
 
 procedure TPageRules.ComboBoxAppPathChange(Sender: TObject);

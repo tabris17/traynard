@@ -19,6 +19,8 @@
 {"hash":299076,"name":"tpagerules.buttonhotkeybind.caption","sourcebytes":[66,105,110,100],"value":"Bind"},
 {"hash":4860802,"name":"tpagerules.buttonhotkeyclear.caption","sourcebytes":[67,108,101,97,114],"value":"Clear"},
 {"hash":73691823,"name":"tpagerules.radiogroupminimizeto.caption","sourcebytes":[77,105,110,105,109,105,122,101,32,116,111],"value":"Minimize to"},
+{"hash":186996302,"name":"tpagerules.labeldelay.hint","sourcebytes":[67,108,105,99,107,32,116,111,32,101,110,116,101,114,32,104,111,119,32,109,97,110,121,32,115,101,99,111,110,100,115,32,116,111,32,119,97,105,116,32,97,102,116,101,114,32,116,104,101,32,119,105,110,100,111,119,32,105,115,32,99,114,101,97,116,101,100,32,98,101,102,111,114,101,32,109,97,116,99,104,105,110,103,32,116,104,101,32,114,117,108,101,46],"value":"Click to enter how many seconds to wait after the window is created before matching the rule."},
+{"hash":4899465,"name":"tpagerules.labeldelay.caption","sourcebytes":[68,101,108,97,121],"value":"Delay"},
 {"hash":21703,"name":"tpagerules.actionnew.caption","sourcebytes":[78,101,119],"value":"New"},
 {"hash":366789,"name":"tpagerules.actionsave.caption","sourcebytes":[83,97,118,101],"value":"Save"},
 {"hash":78392485,"name":"tpagerules.actiondelete.caption","sourcebytes":[68,101,108,101,116,101],"value":"Delete"},

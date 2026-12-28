@@ -1,0 +1,49 @@
+object FormDelay: TFormDelay
+  Left = 0
+  Height = 110
+  Top = 0
+  Width = 280
+  BorderStyle = bsDialog
+  Caption = 'Delay Settings'
+  ClientHeight = 110
+  ClientWidth = 280
+  Position = poOwnerFormCenter
+  object LabelDelay: TLabel
+    Left = 12
+    Height = 17
+    Top = 18
+    Width = 100
+    Caption = 'Delay (seconds):'
+  end
+  object SpinEditDelay: TSpinEdit
+    Left = 200
+    Height = 25
+    Top = 14
+    Width = 68
+    Alignment = taRightJustify
+    MaxValue = 99
+    MinValue = 0
+    TabOrder = 0
+    Value = 0
+  end
+  object ButtonOK: TButton
+    Left = 98
+    Height = 25
+    Top = 75
+    Width = 80
+    Caption = 'OK'
+    Default = True
+    TabOrder = 1
+    OnClick = ButtonOKClick
+  end
+  object ButtonCancel: TButton
+    Left = 188
+    Height = 25
+    Top = 75
+    Width = 80
+    Cancel = True
+    Caption = 'Cancel'
+    TabOrder = 2
+    OnClick = ButtonCancelClick
+  end
+end

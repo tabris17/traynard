@@ -132,6 +132,8 @@ resourcestring
   TEXT_WINDOW_DEACTIVATED = 'Window deactivated';
   TEXT_WINDOW_DEACTIVATED_HINT = 'When you switch to another window.';
   TEXT_BRACKETED_NO_SET = '(no set)';
+  TEXT_DELAY = 'Delay';
+  TEXT_DELAY_SET = 'Delay %ds';
 
   HOTKEY_MINIMIZE_TO_ICON        = 'Minimize foreground window to tray icon';
   HOTKEY_MINIMIZE_TO_MENU        = 'Minimize foreground window to tray menu';

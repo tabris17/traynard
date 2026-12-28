@@ -153,8 +153,8 @@ inherited PageRules: TPageRules
         HorzScrollBar.Page = 249
         HorzScrollBar.Smooth = True
         HorzScrollBar.Tracking = True
-        VertScrollBar.Increment = 49
-        VertScrollBar.Page = 495
+        VertScrollBar.Increment = 52
+        VertScrollBar.Page = 525
         VertScrollBar.Smooth = True
         VertScrollBar.Tracking = True
         Align = alClient
@@ -516,6 +516,22 @@ inherited PageRules: TPageRules
           ShowHint = True
           TabOrder = 10
           OnSelectionChanged = RuleChange
+        end
+        object LabelDelay: TLabel
+          Cursor = crHandPoint
+          Left = 16
+          Height = 17
+          Hint = 'Click to enter how many seconds to wait after the window is created before matching the rule.'
+          Top = 488
+          Width = 32
+          Caption = 'Delay'
+          Font.Color = clHighlight
+          Font.Style = [fsUnderline]
+          ParentFont = False
+          ParentShowHint = False
+          ShowHint = True
+          Visible = False
+          OnClick = LabelDelayClick
         end
       end
     end

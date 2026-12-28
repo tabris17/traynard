@@ -60,6 +60,24 @@ msgctxt "tformbackground.menuitemlaunch.caption"
 msgid "Launcher"
 msgstr "ランチャー"
 
+#: tformdelay.buttoncancel.caption
+msgctxt "tformdelay.buttoncancel.caption"
+msgid "Cancel"
+msgstr "キャンセル"
+
+#: tformdelay.buttonok.caption
+msgctxt "tformdelay.buttonok.caption"
+msgid "OK"
+msgstr "OK"
+
+#: tformdelay.caption
+msgid "Delay Settings"
+msgstr "遅延の設定"
+
+#: tformdelay.labeldelay.caption
+msgid "Delay (seconds):"
+msgstr "遅延(秒):"
+
 #: tformhotkey.buttoncancel.caption
 msgctxt "tformhotkey.buttoncancel.caption"
 msgid "Cancel"
@@ -808,6 +826,16 @@ msgstr ""
 "ウィンドウを所有するプログラムのフル パスです。一致の判定では大文字と小文字を区別します。\n"
 "アプリケーションのすべてのウィンドウに一致させるには、ここにそのパスを入力し、タイトルとクラスには「任意」を選択します。"
 
+#: tpagerules.labeldelay.caption
+msgid "Delay"
+msgstr "遅延"
+
+#: tpagerules.labeldelay.hint
+msgid ""
+"Click to enter how many seconds to wait after the window is created before "
+"matching the rule."
+msgstr "クリックすると、ウィンドウ作成後にルールに一致するまでの待機秒数を入力できます。"
+
 #: tpagerules.labelhotkey.hint
 msgid "Hotkey already in use"
 msgstr "このホットキーは既に使用されています"
@@ -1203,6 +1231,16 @@ msgstr "(未設定)"
 #: traynard.strings.text_contains
 msgid "Contains"
 msgstr "部分一致"
+
+#: traynard.strings.text_delay
+msgctxt "traynard.strings.text_delay"
+msgid "Delay"
+msgstr "遅延"
+
+#: traynard.strings.text_delay_set
+#, object-pascal-format
+msgid "Delay %ds"
+msgstr "遅延 %d秒"
 
 #: traynard.strings.text_ends_with
 msgid "Ends with"

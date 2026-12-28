@@ -58,6 +58,24 @@ msgctxt "tformbackground.menuitemlaunch.caption"
 msgid "Launcher"
 msgstr ""
 
+#: tformdelay.buttoncancel.caption
+msgctxt "tformdelay.buttoncancel.caption"
+msgid "Cancel"
+msgstr ""
+
+#: tformdelay.buttonok.caption
+msgctxt "tformdelay.buttonok.caption"
+msgid "OK"
+msgstr ""
+
+#: tformdelay.caption
+msgid "Delay Settings"
+msgstr ""
+
+#: tformdelay.labeldelay.caption
+msgid "Delay (seconds):"
+msgstr ""
+
 #: tformhotkey.buttoncancel.caption
 msgctxt "tformhotkey.buttoncancel.caption"
 msgid "Cancel"
@@ -775,6 +793,15 @@ msgid ""
 "To match every window of an application, use its path here and \"Any\" for title and class."
 msgstr ""
 
+#: tpagerules.labeldelay.caption
+msgctxt "tpagerules.labeldelay.caption"
+msgid "Delay"
+msgstr ""
+
+#: tpagerules.labeldelay.hint
+msgid "Click to enter how many seconds to wait after the window is created before matching the rule."
+msgstr ""
+
 #: tpagerules.labelhotkey.hint
 msgid "Hotkey already in use"
 msgstr ""
@@ -1155,6 +1182,16 @@ msgstr ""
 
 #: traynard.strings.text_contains
 msgid "Contains"
+msgstr ""
+
+#: traynard.strings.text_delay
+msgctxt "traynard.strings.text_delay"
+msgid "Delay"
+msgstr ""
+
+#: traynard.strings.text_delay_set
+#, object-pascal-format
+msgid "Delay %ds"
 msgstr ""
 
 #: traynard.strings.text_ends_with

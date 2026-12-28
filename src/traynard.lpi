@@ -241,6 +241,14 @@
         <UnitName Value="Traynard.Form.Hotkey"/>
       </Unit>
       <Unit>
+        <Filename Value="traynard.form.delay.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="FormDelay"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Form"/>
+        <UnitName Value="Traynard.Form.Delay"/>
+      </Unit>
+      <Unit>
         <Filename Value="traynard.page.tray.pas"/>
         <IsPartOfProject Value="True"/>
         <ComponentName Value="PageTray"/>

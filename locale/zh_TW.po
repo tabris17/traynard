@@ -60,6 +60,24 @@ msgctxt "tformbackground.menuitemlaunch.caption"
 msgid "Launcher"
 msgstr "啟動器"
 
+#: tformdelay.buttoncancel.caption
+msgctxt "tformdelay.buttoncancel.caption"
+msgid "Cancel"
+msgstr "取消"
+
+#: tformdelay.buttonok.caption
+msgctxt "tformdelay.buttonok.caption"
+msgid "OK"
+msgstr "確定"
+
+#: tformdelay.caption
+msgid "Delay Settings"
+msgstr "延遲設定"
+
+#: tformdelay.labeldelay.caption
+msgid "Delay (seconds):"
+msgstr "延遲(秒):"
+
 #: tformhotkey.buttoncancel.caption
 msgctxt "tformhotkey.buttoncancel.caption"
 msgid "Cancel"
@@ -803,6 +821,16 @@ msgstr ""
 "擁有該視窗的程式的完整路徑。匹配會區分大小寫。\n"
 "若要匹配應用程式的所有視窗，請在此填寫其路徑，並將標題及類別設為「任意」。"
 
+#: tpagerules.labeldelay.caption
+msgid "Delay"
+msgstr "延遲"
+
+#: tpagerules.labeldelay.hint
+msgid ""
+"Click to enter how many seconds to wait after the window is created before "
+"matching the rule."
+msgstr "點擊可輸入視窗建立後、匹配規則前需要等待的秒數。"
+
 #: tpagerules.labelhotkey.hint
 msgid "Hotkey already in use"
 msgstr "快速鍵已被使用"
@@ -1197,6 +1225,16 @@ msgstr "(未設定)"
 #: traynard.strings.text_contains
 msgid "Contains"
 msgstr "包含"
+
+#: traynard.strings.text_delay
+msgctxt "traynard.strings.text_delay"
+msgid "Delay"
+msgstr "延遲"
+
+#: traynard.strings.text_delay_set
+#, object-pascal-format
+msgid "Delay %ds"
+msgstr "延遲 %d秒"
 
 #: traynard.strings.text_ends_with
 msgid "Ends with"

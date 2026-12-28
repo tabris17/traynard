@@ -22,6 +22,7 @@ type
     Notification: TRuleNotification;
     Position: TRuleMinimizePosition;
     Hotkey: THotkey;
+    Delay: integer;
 
     procedure Validate;
     procedure Load(const Config: TConfig);
@@ -117,10 +118,12 @@ const
   KEY_NOTIFICATION = 'notification';
   KEY_POSITION = 'position';
   KEY_HOTKEY = 'hotkey';
+  KEY_DELAY = 'delay';
   KEY_SCHEMA = 'schema';
 
   RULE_SCHEMA_DEFAULT = 0;
   RULE_SCHEMA_V1 = 1;
+  RULE_DELAY_MAX = 99;
 
 implementation
 
@@ -159,7 +162,7 @@ begin
      (WindowTitle.Text = '') and (WindowTitle.Comparison <> rtcAny) or
      (WindowClass.Text = '') and (WindowClass.Comparison <> rtcAny) or
      (AppPath.Text = '') and (AppPath.Comparison <> rtcAny) or
-     (TriggerOn = [])
+     (TriggerOn = []) or (Delay < 0) or (Delay > RULE_DELAY_MAX)
   then
     raise Exception.Create(ERROR_INVALID_RULE);
 end;
@@ -207,6 +210,9 @@ begin
   Notification := TRuleNotification(Config.Items[KEY_NOTIFICATION].AsInteger);
   Position := TRuleMinimizePosition(Config.Items[KEY_POSITION].AsInteger);
   Hotkey.Value := Config.GetInteger(KEY_HOTKEY, 0);
+  Delay := Config.GetInteger(KEY_DELAY, 0);
+  if Delay < 0 then Delay := 0
+  else if Delay > RULE_DELAY_MAX then Delay := RULE_DELAY_MAX;
 
   if Config.TryGetValue(KEY_SCHEMA, Value) then Schema := Value.AsInteger;
   if Schema < RULE_SCHEMA_V1 then
@@ -251,6 +257,7 @@ begin
   Config.Add(KEY_NOTIFICATION, TOMLInteger(Ord(Notification)));
   Config.Add(KEY_POSITION, TOMLInteger(Ord(Position)));
   Config.Add(KEY_HOTKEY, TOMLInteger(Hotkey.Value));
+  Config.Add(KEY_DELAY, TOMLInteger(Delay));
   Config.Add(KEY_SCHEMA, TOMLInteger(RULE_SCHEMA_V1));
 end;
 

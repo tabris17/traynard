@@ -68,7 +68,7 @@ type
     procedure TrayManagerInstalled(const TrayManager: TTrayManager);
     procedure WindowManagerInstalled(const WindowManager: TWindowManager);
   private
-    FLastTrayDblClickTick: QWord;
+    FIgnoreNextTrayClick: Boolean;
     procedure SetLaunchMenuItems;
     procedure LaunchMenuItemClick(Sender: TObject);
   public
@@ -181,7 +181,6 @@ begin
   TrayIcon.Hint := APP_NAME;
   TrayIcon.Icon := Application.Icon;
   PopupMenu := TrayMenu;
-  if GetDoubleClickTime > 0 then TrayClickTimer.Interval := GetDoubleClickTime;
   try
     Settings.Load;
     Rules.Load;
@@ -206,19 +205,22 @@ end;
 procedure TFormBackground.TrayIconClick(Sender: TObject);
 begin
   { Ignore the button-up event that follows a double click }
-  if (FLastTrayDblClickTick > 0) and
-     (GetTickCount64 - FLastTrayDblClickTick < Cardinal(GetDoubleClickTime)) then
+  if FIgnoreNextTrayClick then
+  begin
+    FIgnoreNextTrayClick := False;
     Exit;
+  end;
 
   { Wait for the double click interval to tell single clicks from double clicks }
   TrayClickTimer.Enabled := False;
+  if GetDoubleClickTime > 0 then TrayClickTimer.Interval := GetDoubleClickTime;
   TrayClickTimer.Enabled := True;
 end;
 
 procedure TFormBackground.TrayIconDblClick(Sender: TObject);
 begin
   TrayClickTimer.Enabled := False;
-  FLastTrayDblClickTick := GetTickCount64;
+  FIgnoreNextTrayClick := True;
   ActionOpen.Execute;
 end;
 

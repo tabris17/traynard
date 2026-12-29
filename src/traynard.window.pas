@@ -756,20 +756,24 @@ begin
 
     for Pending in DueMatches do
     begin
-      if not Settings.ApplyRules then Continue;
-      if FTray.FWindows.ContainsKey(Pending.WindowHandle) then Continue;
-      if not FDesktop.FWindows.TryGetValue(Pending.WindowHandle, Window) then Continue;
-      if not IsWindow(Pending.WindowHandle) then Continue;
-      if not Rules.HasRule(Pending.RuleName, RuleIndex) then Continue;
-      Rule := Rules[RuleIndex];
-      if not (waCreation in Rule.TriggerOn) then Continue;
-      Window.Renew;
-      FDesktop.FPONotifyObservers(Self, ooChange, Pointer(Pending.WindowHandle));
-      if Rules.Match(Window, Rule) then
-      begin
-        if TryMinimizeWindow(Pending.WindowHandle, Rule.Position) and
-           ShouldNotify(Rule.Notification, False) then
-          NotificationManager.Notify(MSG_WINDOW_MINIMIZED, Window.Text);
+      try
+        if not Settings.ApplyRules then Continue;
+        if FTray.FWindows.ContainsKey(Pending.WindowHandle) then Continue;
+        if not FDesktop.FWindows.TryGetValue(Pending.WindowHandle, Window) then Continue;
+        if not IsWindow(Pending.WindowHandle) then Continue;
+        if not Rules.HasRule(Pending.RuleName, RuleIndex) then Continue;
+        Rule := Rules[RuleIndex];
+        if not (waCreation in Rule.TriggerOn) then Continue;
+        Window.Renew;
+        FDesktop.FPONotifyObservers(Self, ooChange, Pointer(Pending.WindowHandle));
+        if Rules.Match(Window, Rule) then
+        begin
+          if TryMinimizeWindow(Pending.WindowHandle, Rule.Position) and
+             ShouldNotify(Rule.Notification, False) then
+            NotificationManager.Notify(MSG_WINDOW_MINIMIZED, Window.Text);
+        end;
+      except
+        { pass: one bad match must not drop the remaining due matches }
       end;
     end;
   finally

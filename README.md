@@ -8,20 +8,24 @@ Traynard is a Windows desktop utility for minimizing any application window to t
 
 ## Features
 
-1. Quick actions via global hotkeys
-2. Extended system menu for any window
-3. Auto-minimize windows by user rules
-4. Manage windows from launched processes
-5. Multi-language support
+- **Global hotkeys**: minimize the foreground window to a tray icon or the tray menu, restore the last/all windows, toggle "Always on Top", toggle auto-minimize, toggle custom rules, and open/close the main window.
+- **Extended system menu**: add "Minimize to Tray Icon", "Minimize to Tray Menu" and "Always on Top" to the system menu of every window.
+- **Auto-minimize**: mark individual windows so that minimizing them sends them to the system tray.
+- **Custom rules**: match windows by title, window class and application path using equals, contains, starts with, ends with, regex match or "any"; trigger on window creation, title change, minimizing, a per-rule hotkey or deactivation. Each rule can set its own minimize position, notification behavior and hotkey. Rules triggered on window creation can wait a configurable delay (0–99 seconds) before matching the window again with its latest title, class and path.
+- **Launcher**: define commands to run automatically at startup, manually or via hotkey, and automatically minimize the windows created by these processes (including multi-process applications).
+- **Tray management**: minimize windows to the Traynard tray menu or to separate tray icons, and group tray items by application.
+- **Notifications**: notify when a window is minimized to the tray.
+- **Always-on-top highlight**: draw a colored border around windows marked as "Always on Top".
+- **Startup options**: start with Windows, optionally as administrator; optionally show the main window on startup.
+- **Multi-language support**: English, 日本語, 简体中文, 香港繁體, 臺灣正體.
 
 ## Installation
 
-Download the archive from the [Releases](https://github.com/tabris17/traynard/releases/latest) page, extract it locally, and then run **traynard.exe** directly.
+Download from the [Releases](https://github.com/tabris17/traynard/releases/latest) page. Traynard requires 64-bit Windows. Three packages are provided:
 
-There are two release versions:
-
-1. **Standalone**: Only one executable file, with configuration data written to the user’s **AppData**.
-2. **Portable**: Configuration data is stored in the **data** folder within the program directory.
+1. **Installer** (`traynard-setup.exe`): installs Traynard with Start Menu (and optionally desktop) shortcuts. User data is stored in the user's **AppData** folder.
+2. **Portable** (`traynard-portable.zip`): extract it any location and run **traynard.exe**. Configuration data is stored in the **data** folder within the program directory.
+3. **Standalone** (`traynard-standalone.zip`): a single executable file. User data is stored in the user's **AppData** folder.
 
 It can also be installed via **[scoop](https://scoop.sh/)** command:
 
@@ -31,9 +35,9 @@ scoop install https://github.com/tabris17/traynard/releases/latest/download/tray
 
 ## Usage
 
-You can still use the default hotkey **"Shift + Win + Z"** to minimize the current window to the system tray, just like the original Traymond, and it can also be customized in the settings.
+By default, the hotkey **"Shift + Win + Z"** minimizes the foreground window to a tray icon, just like the original Traymond. Hotkeys can be customized, cleared or bound to other actions in the settings.
 
-You can choose whether to minimize the window to a new tray icon or to a **Traynard** main icon popup menu item.
+You can choose whether to minimize a window to a new tray icon or to a **Traynard** main icon popup menu item, either globally ("Default minimize to") or individually per rule and launch entry.
 
 Traynard provides the following methods for minimizing windows:
 
@@ -43,6 +47,26 @@ Traynard provides the following methods for minimizing windows:
 4. Mark the window as "**Auto-minimize**"
 5. Custom rules
 6. Launcher
+
+### Rules
+
+A rule matches a window by its **Window Title**, **Window Class** and **Application Path** (each with equals, contains, starts with, ends with, regex match or "any"). It can trigger on:
+
+- **Window creation**: as soon as the window opens. Click **Delay** to wait 0–99 seconds before matching; when the delay expires, the window is matched again using its latest title, class and path.
+- **Window title change**: when the title changes and matches the rule.
+- **Window minimizing**: when you minimize the window.
+- **Hotkey**: when you press the hotkey set in the rule.
+- **Window deactivated**: when you switch to another window.
+
+Each rule can specify where to minimize the window (**Tray Menu**, **Tray Icon** or follow global settings) and whether to show a notification (**Never**, **First-time only**, **Always** or follow global settings).
+
+### Launcher
+
+Launch entries define a command (executable, arguments and working directory) and how it is launched: **Automatic** (when Traynard starts), **Manual** (from the tray menu) or by **Hotkey**. Windows created by the launched processes are minimized to the tray according to the entry's "Trigger On" options (window creation, minimizing, deactivated), with an option to support multi-process applications.
+
+### Options
+
+The Options page lets you configure autorun at system startup (optionally as administrator), showing the main window on startup, tray menu/icon grouping, notifications, the always-on-top highlight border, the default minimize position, language, global hotkeys, system menu items, and the enabling of auto-minimize, custom rules (including applying rules to existing windows at startup) and the launcher.
 
 ## Screenshot
 

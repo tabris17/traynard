@@ -91,7 +91,7 @@ type
     property Hotkeys: THotkeyMap read FHotkeyMap;
     property OnHotkeyAddedNotify: THotkeyAddedNotify read FOnHotkeyAddedNotify write FOnHotkeyAddedNotify;
     property OnHotkeyRemovedNotify: THotkeyRemovedNotify read FOnHotkeyRemovedNotify write FOnHotkeyRemovedNotify;
-    function Find(const Window: TWindow; out Rule: TRule; const WindowAction: TWindowAction): boolean;
+    function Find(const Window: TWindow; out Rule: TRule; const WindowAction: TWindowAction; const SkipDelayed: boolean = False): boolean;
     function Match(const Window: TWindow; constref Rule: TRule): boolean;
     function AddRule(constref Rule: TRule): SizeInt;
     function GetEnumerator: TEnumerator;
@@ -370,10 +370,11 @@ begin
   inherited Destroy;
 end;
 
-function TRules.Find(const Window: TWindow; out Rule: TRule; const WindowAction: TWindowAction): boolean;
+function TRules.Find(const Window: TWindow; out Rule: TRule; const WindowAction: TWindowAction; const SkipDelayed: boolean): boolean;
 begin
   for Rule in FRuleMap.Values do
   begin
+    if SkipDelayed and (WindowAction = waCreation) and (Rule.Delay > 0) then Continue;
     if (WindowAction in Rule.TriggerOn) and
        Equal(FRegEx, Rule.WindowTitle, Window.Text) and
        Equal(FRegEx, Rule.WindowClass, Window.ClassName) and

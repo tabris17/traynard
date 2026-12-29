@@ -134,6 +134,12 @@ type
 
     Exception = class(SysUtils.Exception);
 
+    TPendingRuleMatch = record
+      WindowHandle: HWND;
+      RuleName: string;
+      DueTick: QWord;
+    end;
+
     TEventHookType = (ehtCloaked, ehtMinimize, ehtDestroy, ehtLocationChange);
   private
     FSelf: TWindowManager; static;
@@ -149,6 +155,7 @@ type
     FAutoMinimizeWindows: specialize TDictionary<HWND, TTrayPosition>;
     FRestoredWindows: specialize TList<HWND>;
     FTopmostWindows: specialize TObjectDictionary<HWND, THighlightFrame>;
+    FPendingRuleMatches: specialize TList<TPendingRuleMatch>;
     FActiveWindow: HWND;
     function GetAutoMinimize: boolean;
     procedure SetAutoMinimize(AValue: boolean);
@@ -158,6 +165,10 @@ type
     procedure InstallHook;
     procedure UninstallHook;
     procedure WindowProc(var TheMessage: TLMessage);
+    procedure ScheduleCreationRules(Window: TWindow);
+    procedure CancelRuleMatches(const Handle: HWND);
+    procedure ProcessRuleMatches;
+    procedure UpdateRuleTimer;
     procedure ShellHookProc(var TheMessage: TLMessage);
     procedure AutoMinimizeChanged(Sender: TObject);
     procedure SystemMenuItemsChanged(Sender: TObject);
@@ -213,6 +224,9 @@ uses
   LazLogger, LazFileUtils, JwaPsApi, DwmApi, Graphics,
   Traynard.Helpers, Traynard.Settings, Traynard.Rule, Traynard.Notification,
   Traynard.Session, Traynard.Launcher, Traynard.I18n;
+
+const
+  RULE_DELAY_TIMER_ID = $7E01;
 
 var
   WM_SHELLHOOKMESSAGE: LONG;
@@ -625,6 +639,8 @@ procedure TWindowManager.WindowProc(var TheMessage: TLMessage);
 begin
   if TheMessage.msg = WM_SHELLHOOKMESSAGE then
     ShellHookProc(TheMessage)
+  else if (TheMessage.msg = WM_TIMER) and (TheMessage.wParam = RULE_DELAY_TIMER_ID) then
+    ProcessRuleMatches
   else if TheMessage.msg = SystemMenuMessage then
   begin
     case TheMessage.wParam of
@@ -643,6 +659,123 @@ begin
   end
   else
     FOriginalWindowProc(TheMessage);
+end;
+
+procedure TWindowManager.UpdateRuleTimer;
+var
+  Pending: TPendingRuleMatch;
+  DueTick, NowTick, Interval: QWord;
+  HasPending: boolean;
+begin
+  KillTimer(FMainForm.Handle, RULE_DELAY_TIMER_ID);
+  HasPending := False;
+  DueTick := 0;
+  for Pending in FPendingRuleMatches do
+  begin
+    if not HasPending or (Pending.DueTick < DueTick) then
+    begin
+      DueTick := Pending.DueTick;
+      HasPending := True;
+    end;
+  end;
+  if not HasPending then Exit;
+  NowTick := GetTickCount64;
+  if DueTick > NowTick then Interval := DueTick - NowTick else Interval := 1;
+  if Interval > High(UINT) then Interval := High(UINT);
+  SetTimer(FMainForm.Handle, RULE_DELAY_TIMER_ID, UINT(Interval), nil);
+end;
+
+procedure TWindowManager.ScheduleCreationRules(Window: TWindow);
+var
+  Idx: SizeInt;
+  Rule: TRule;
+  Pending: TPendingRuleMatch;
+  NowTick: QWord;
+  Added: boolean;
+begin
+  NowTick := GetTickCount64;
+  Added := False;
+  for Idx := 0 to Rules.Count - 1 do
+  begin
+    Rule := Rules[Idx];
+    if not (waCreation in Rule.TriggerOn) or (Rule.Delay <= 0) then Continue;
+    Pending.WindowHandle := Window.Handle;
+    Pending.RuleName := Rule.Name;
+    Pending.DueTick := NowTick + QWord(Rule.Delay) * 1000;
+    FPendingRuleMatches.Add(Pending);
+    Added := True;
+  end;
+  if Added then UpdateRuleTimer;
+end;
+
+procedure TWindowManager.CancelRuleMatches(const Handle: HWND);
+var
+  Idx: SizeInt;
+  Removed: boolean;
+begin
+  Removed := False;
+  Idx := 0;
+  while Idx < FPendingRuleMatches.Count do
+  begin
+    if FPendingRuleMatches[Idx].WindowHandle = Handle then
+    begin
+      FPendingRuleMatches.Delete(Idx);
+      Removed := True;
+    end
+    else
+      Inc(Idx);
+  end;
+  if Removed then UpdateRuleTimer;
+end;
+
+procedure TWindowManager.ProcessRuleMatches;
+var
+  NowTick: QWord;
+  DueMatches: specialize TList<TPendingRuleMatch>;
+  Pending: TPendingRuleMatch;
+  Window: TWindow;
+  Rule: TRule;
+  RuleIndex: SizeInt;
+  Idx: SizeInt;
+begin
+  NowTick := GetTickCount64;
+  DueMatches := specialize TList<TPendingRuleMatch>.Create;
+  try
+    Idx := 0;
+    while Idx < FPendingRuleMatches.Count do
+    begin
+      Pending := FPendingRuleMatches[Idx];
+      if Pending.DueTick <= NowTick then
+      begin
+        DueMatches.Add(Pending);
+        FPendingRuleMatches.Delete(Idx);
+      end
+      else
+        Inc(Idx);
+    end;
+
+    for Pending in DueMatches do
+    begin
+      if not Settings.ApplyRules then Continue;
+      if FTray.FWindows.ContainsKey(Pending.WindowHandle) then Continue;
+      if not FDesktop.FWindows.TryGetValue(Pending.WindowHandle, Window) then Continue;
+      if not IsWindow(Pending.WindowHandle) then Continue;
+      if not Rules.HasRule(Pending.RuleName, RuleIndex) then Continue;
+      Rule := Rules[RuleIndex];
+      if not (waCreation in Rule.TriggerOn) then Continue;
+      Window.Renew;
+      FDesktop.FPONotifyObservers(Self, ooChange, Pointer(Pending.WindowHandle));
+      if Rules.Match(Window, Rule) then
+      begin
+        if TryMinimizeWindow(Pending.WindowHandle, Rule.Position) and
+           ShouldNotify(Rule.Notification, False) then
+          NotificationManager.Notify(MSG_WINDOW_MINIMIZED, Window.Text);
+      end;
+    end;
+  finally
+    DueMatches.Free;
+    UpdateRuleTimer;
+  end;
 end;
 
 procedure TWindowManager.ShellHookProc(var TheMessage: TLMessage);
@@ -833,19 +966,23 @@ begin
 
     if IsRestored then Exit(True);
 
-    if Settings.ApplyRules and Rules.Find(Window, Rule, waCreation) then
+    if Settings.ApplyRules and Rules.Find(Window, Rule, waCreation, True) then
     begin
       if TryMinimizeWindow(Handle, Rule.Position) and
          ShouldNotify(Rule.Notification, False) then
         NotificationManager.Notify(MSG_WINDOW_MINIMIZED, Window.Text);
     end
-    else if Settings.EnableLauncher and
-            Launcher.Find(Window, LaunchEntry) and
-            (lwaCreation in LaunchEntry.TriggerOn) then
+    else
     begin
-      if TryMinimizeWindow(Handle, LaunchEntry.Position) and
-         ShouldNotify(LaunchEntry.Notification, False) then
-        NotificationManager.Notify(MSG_WINDOW_MINIMIZED, Window.Text);
+      if Settings.ApplyRules then ScheduleCreationRules(Window);
+      if Settings.EnableLauncher and
+         Launcher.Find(Window, LaunchEntry) and
+         (lwaCreation in LaunchEntry.TriggerOn) then
+      begin
+        if TryMinimizeWindow(Handle, LaunchEntry.Position) and
+           ShouldNotify(LaunchEntry.Notification, False) then
+          NotificationManager.Notify(MSG_WINDOW_MINIMIZED, Window.Text);
+      end;
     end;
 
     Exit(True);
@@ -867,6 +1004,7 @@ begin
     if Self.FSystemMenuItems <> [] then SetWindowSystemMenu(Window);
     FDesktop.FPONotifyObservers(Self, ooDeleteItem, Pointer(Handle));
     FDesktop.FWindows.Remove(Handle);
+    CancelRuleMatches(Handle);
     Exit(True);
   end
   else if FTray.FWindows.TryGetValue(Handle, Window) and not IsWindow(Handle) then
@@ -1073,6 +1211,7 @@ begin
   FAutoMinimizeWindows := specialize TDictionary<HWND, TTrayPosition>.Create;
   FRestoredWindows := specialize TList<HWND>.Create;
   FTopmostWindows := specialize TObjectDictionary<HWND, THighlightFrame>.Create([doOwnsValues]);
+  FPendingRuleMatches := specialize TList<TPendingRuleMatch>.Create;
   FDesktop := TDesktopWindowCollection.Create;
   FTray := TTrayWindowCollection.Create;
   FSystemMenuItems := [];
@@ -1166,6 +1305,7 @@ begin
   DebugLn('[TWindowManager.Destroy]');
   {$ENDIF}
   TryRestoreAllWindows;
+  KillTimer(FMainForm.Handle, RULE_DELAY_TIMER_ID);
   Settings.RemoveListeners(Self);
   SystemMenuItems := [];
   UninstallHook;
@@ -1180,6 +1320,7 @@ begin
   FreeAndNil(FTray);
   FreeAndNil(FAutoMinimizeWindows);
   FreeAndNil(FRestoredWindows);
+  FreeAndNil(FPendingRuleMatches);
   for TopmostWindow in FTopmostWindows.Keys do
     SetWindowPos(TopmostWindow, HWND_NOTOPMOST, 0, 0, 0, 0, SWP_NOMOVE or SWP_NOSIZE);
   FreeAndNil(FTopmostWindows);
@@ -1239,6 +1380,7 @@ begin
     FTray.FWindows.Add(Window.Handle, TrayWindow);
     FTray.FPONotifyObservers(Self, ooAddItem, Pointer(Window.Handle));
     TrayChanged;
+    CancelRuleMatches(Window.Handle);
   end
   else
     raise Exception.Create(GetLastErrorMsg);

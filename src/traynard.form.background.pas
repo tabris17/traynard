@@ -41,6 +41,7 @@ type
     Separator3: TMenuItem;
     Separator4: TMenuItem;
     Separator5: TMenuItem;
+    TrayClickTimer: TTimer;
     TrayMenu: TPopupMenu;
     TrayIcon: TTrayIcon;
     UniqueInstance: TUniqueInstance;
@@ -55,6 +56,8 @@ type
     procedure ApplicationPropertiesException(Sender: TObject; E: Exception);
     procedure FormCloseQuery(Sender: TObject; var CanClose: Boolean);
     procedure FormCreate(Sender: TObject);
+    procedure TrayClickTimerTimer(Sender: TObject);
+    procedure TrayIconClick(Sender: TObject);
     procedure TrayIconDblClick(Sender: TObject);
     procedure TrayMenuPopup(Sender: TObject);
     procedure UniqueInstanceOtherInstance(Sender: TObject; ParamCount: Integer; const Parameters: array of String);
@@ -65,6 +68,7 @@ type
     procedure TrayManagerInstalled(const TrayManager: TTrayManager);
     procedure WindowManagerInstalled(const WindowManager: TWindowManager);
   private
+    FLastTrayDblClickTick: QWord;
     procedure SetLaunchMenuItems;
     procedure LaunchMenuItemClick(Sender: TObject);
   public
@@ -77,6 +81,7 @@ var
 implementation
 
 uses
+  Windows,
   Traynard.Form.Main,
   Traynard.Strings,
   Traynard.Settings,
@@ -176,6 +181,7 @@ begin
   TrayIcon.Hint := APP_NAME;
   TrayIcon.Icon := Application.Icon;
   PopupMenu := TrayMenu;
+  if GetDoubleClickTime > 0 then TrayClickTimer.Interval := GetDoubleClickTime;
   try
     Settings.Load;
     Rules.Load;
@@ -191,8 +197,28 @@ begin
   end;
 end;
 
+procedure TFormBackground.TrayClickTimerTimer(Sender: TObject);
+begin
+  TrayClickTimer.Enabled := False;
+  ActionRestoreLastExecute(Sender);
+end;
+
+procedure TFormBackground.TrayIconClick(Sender: TObject);
+begin
+  { Ignore the button-up event that follows a double click }
+  if (FLastTrayDblClickTick > 0) and
+     (GetTickCount64 - FLastTrayDblClickTick < Cardinal(GetDoubleClickTime)) then
+    Exit;
+
+  { Wait for the double click interval to tell single clicks from double clicks }
+  TrayClickTimer.Enabled := False;
+  TrayClickTimer.Enabled := True;
+end;
+
 procedure TFormBackground.TrayIconDblClick(Sender: TObject);
 begin
+  TrayClickTimer.Enabled := False;
+  FLastTrayDblClickTick := GetTickCount64;
   ActionOpen.Execute;
 end;
 

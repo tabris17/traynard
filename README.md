@@ -37,6 +37,8 @@ scoop install https://github.com/tabris17/traynard/releases/latest/download/tray
 
 By default, the hotkey **"Shift + Win + Z"** minimizes the foreground window to a tray icon, just like the original Traymond. Hotkeys can be customized, cleared or bound to other actions in the settings.
 
+Left-click the Traynard tray icon to restore the last minimized window, double-click it to open the main window, or right-click it to open the tray menu.
+
 You can choose whether to minimize a window to a new tray icon or to a **Traynard** main icon popup menu item, either globally ("Default minimize to") or individually per rule and launch entry.
 
 Traynard provides the following methods for minimizing windows:

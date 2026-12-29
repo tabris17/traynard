@@ -20,8 +20,16 @@ object FormBackground: TFormBackground
   object TrayIcon: TTrayIcon
     PopUpMenu = TrayMenu
     Visible = True
+    OnClick = TrayIconClick
     OnDblClick = TrayIconDblClick
     Left = 56
+    Top = 120
+  end
+  object TrayClickTimer: TTimer
+    Enabled = False
+    Interval = 500
+    OnTimer = TrayClickTimerTimer
+    Left = 120
     Top = 120
   end
   object ActionList: TActionList

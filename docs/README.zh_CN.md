@@ -35,6 +35,8 @@ scoop install https://github.com/tabris17/traynard/releases/latest/download/tray
 
 默认热键 **"Shift + Win + Z"** 可将前台窗口最小化到托盘图标，与原版 Traymond 一致。热键可在设置中自定义、清除，或绑定到其他操作。
 
+左键单击 Traynard 托盘图标可还原上一个窗口，双击可打开主窗口，右键单击可打开托盘菜单。
+
 你可以选择将窗口最小化为独立的托盘图标，或最小化到 **Traynard** 主图标的弹出菜单项，既可以在选项中设置全局默认位置（“默认最小化到”），也可以在每条规则和启动项中单独指定。
 
 Traynard 提供以下几种最小化窗口的方法：
